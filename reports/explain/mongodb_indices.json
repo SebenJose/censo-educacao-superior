@@ -1,0 +1,11 @@
+{
+ "filtro": "{tempo.ano >= 2020, local.sg_uf = 'PR'}",
+ "estagios": [
+  "FETCH",
+  "IXSCAN"
+ ],
+ "indices": [
+  "tempo.ano_1_local.sg_uf_1"
+ ],
+ "usa_indice": true
+}

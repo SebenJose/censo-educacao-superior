@@ -1,0 +1,21 @@
+ano,ds_rede,ds_modalidade_enade,n_inscritos,n_notas_validas,nt_ger_media,pct_ausentes
+2017,Não casou com o Censo,Presencial,94,83,33.9241,11.7021
+2017,Privada,EAD,353,158,41.9424,55.2408
+2017,Privada,Presencial,3692,3034,42.293,17.6598
+2017,Pública,EAD,16,16,46.2,0.0000
+2017,Pública,Presencial,2882,2472,46.257,14.0527
+2018,Não casou com o Censo,Presencial,8,6,46.6167,25.0000
+2018,Privada,EAD,273,213,43.1019,21.9780
+2018,Privada,Presencial,4517,4003,42.6873,11.3792
+2018,Pública,EAD,582,334,48.9165,42.6117
+2018,Pública,Presencial,1158,987,48.9307,14.6805
+2019,Privada,EAD,13,6,42.7833,53.8462
+2019,Privada,Presencial,5640,5093,42.1572,9.6809
+2019,Pública,Presencial,1815,1698,51.4192,6.3912
+2021,Privada,EAD,2368,1726,29.8541,27.0693
+2021,Privada,Presencial,1487,1099,35.9786,25.7566
+2021,Pública,EAD,101,85,30.1118,15.8416
+2021,Pública,Presencial,2486,1726,44.1201,30.5310
+2023,Privada,EAD,1011,800,33.6255,20.8704
+2023,Privada,Presencial,4998,4434,48.8082,11.2445
+2023,Pública,Presencial,1788,1605,55.1237,10.2349

@@ -1,0 +1,19 @@
+  montando documentos...
+  fatos_cursos: 52,674 documentos em 55.1s
+  enade_inscritos: 35,282 documentos em 36.9s
+  populacao_uf: 432 documentos em 2.0s
+  dim_curso: 182,626 documentos em 176.3s
+  dim_ies: 4,515 documentos em 2.0s
+  dim_local: 5,575 documentos em 2.0s
+  dim_indicador: 76 documentos em 1.0s
+  dim_tempo: 16 documentos em 0.0s
+  agg_painel: 1,741 documentos em 4.0s
+  agg_brasil_ano: 64 documentos em 0.0s
+  agg_uf_ano: 432 documentos em 2.0s
+  agg_perfil_ingressantes: 64 documentos em 0.9s
+  agg_area_ano: 336 documentos em 2.1s
+  agg_enade_resumo: 115 documentos em 0.9s
+  agg_enade_curso: 45,553 documentos em 47.0s
+  índices: 3.3s
+
+MongoDB: 329,501 documentos em 375.6s; 180.0 MB

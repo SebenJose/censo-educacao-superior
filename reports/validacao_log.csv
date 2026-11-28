@@ -1,0 +1,36 @@
+etapa,tabela,problema,linhas_afetadas_parte1,linhas_afetadas_spark,diferenca,ok
+censo,censo,"CO_CINE_ROTULO com aspas duplicadas (ex.: """"""0011A09"""""")",3507242,3507242,0,True
+censo,censo,Categorias administrativas 6/8/9 (particular/comunitária/confessional) existem só em 2009,39953,39953,0,True
+censo,censo,"Chave (ano, curso, município, dimensão) repetida com conteúdo diferente",0,0,0,True
+censo,censo,Concluintes acima do estoque de matrículas,0,0,0,True
+censo,censo,Contagens negativas,0,0,0,True
+censo,censo,"Cursos com matrículas extremas (IQR em log1p, por modalidade)",79408,79408,0,True
+censo,censo,Cursos sequenciais de formação específica (TP_NIVEL_ACADEMICO=2),1732,1732,0,True
+censo,censo,Código de município do INEP sem correspondência na tabela IBGE,9603,9603,0,True
+censo,censo,"Códigos numéricos sem rótulo (rede, categoria, organização, grau, modalidade, dimensão)",3850201,3850201,0,True
+censo,censo,Escola de origem do ingressante (QT_ING_PROCESC*) zerada em 2009 e parcial em 2010–2012,51841,51841,0,True
+censo,censo,IN_GRATUITO ausente (não coletado em 2009),51841,51841,0,True
+censo,censo,Linhas duplicadas exatas,0,0,0,True
+censo,censo,Marcador '.' (não aplicável) em campos numéricos,0,0,0,True
+censo,censo,Nomes de colunas em MAIÚSCULAS com prefixos INEP,3851933,3851933,0,True
+censo,censo,QT_MAT nulo em linhas que deveriam ter alunos,0,0,0,True
+censo,censo,Sigla de UF divergente do código IBGE,0,0,0,True
+censo,censo,Soma das faixas etárias ≠ total de matrículas,0,0,0,True
+censo,censo,Soma feminino+masculino ≠ total de ingressantes,0,0,0,True
+censo,censo,TP_DIMENSAO=3: EAD 'somente nível Brasil' repete o curso EAD sem alunos por município,64381,64381,0,True
+censo,censo,TP_DIMENSAO=4: EAD ofertado no exterior (sem UF),2242,2242,0,True
+censo,censo,TP_REDE ausente (praticamente todo o ano de 2013),64715,64715,0,True
+censo,censo,Tipos: tudo VARCHAR no bronze,0,0,0,True
+censo,censo,UF ausente em cursos presenciais/EAD por município,13,13,0,True
+censo,censo,Área CINE ausente,0,0,0,True
+enade,enade,"Inscritos ausentes, eliminados ou com prova em branco/desconsiderada",413788,413788,0,True
+enade,enade,Notas com vírgula decimal/strings e '.' como ausente,2415570,2415570,0,True
+enade,enade,Notas fora do domínio 0–100,0,0,0,True
+enade,enade,Presentes sem nota geral,824,824,0,True
+enade,enade_curso,Atributos de curso repetidos 1×estudante no arquivo arq1,0,0,0,True
+enade,enade_idade,Idade ausente ou implausível (<16 ou >90),603,603,0,True
+enade,enade_sexo,"Sexo fora de {M,F} (ex.: código 9/N)",3,3,0,True
+ibge,populacao_uf,População ausente nos anos [2023] (sem estimativa publicada),27,27,0,True
+integracao,censo,Linhas do Censo sem população (chave UF×ano),2256,2256,0,True
+integracao,enade,Inscritos ENADE cujo CO_CURSO não aparece no Censo do mesmo ano,4298,4298,0,True
+integracao,enade,Inscritos ENADE sem curso no arquivo de cursos do ENADE (arq1),0,0,0,True

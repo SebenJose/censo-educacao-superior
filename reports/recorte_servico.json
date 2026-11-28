@@ -1,0 +1,9 @@
+{
+  "regra": "pmod(xxhash64(co_curso), 10000) < 165",
+  "fracao_cursos": 0.0165,
+  "linhas_fato": 72907863,
+  "linhas_fato_recorte": 1019793,
+  "linhas_enade": 2415570,
+  "linhas_enade_recorte": 35282,
+  "alvo": 1200000
+}

@@ -1,0 +1,242 @@
+[E10] Latência de rede: SELECT 1 (Postgres) e ping (MongoDB).
+  E10 ok
+[E11] Tempo de processamento no servidor: EXPLAIN ANALYZE × explain('executionStats').
+  E11 Q01 ok
+  E11 Q02 ok
+  E11 Q03 ok
+  E11 Q04 ok
+  E11 Q05 ok
+  E11 Q06 ok
+  E11 Q07 ok
+  E11 Q08 ok
+  E11 Q09 ok
+  E11 Q10 ok
+[E12] Tempo de carga nos dois bancos (as cargas registram a própria linha em resultados.csv).
+  dim_tempo: 16 linhas em 0.1s
+  dim_local: 5,575 linhas em 0.2s
+  dim_curso: 182,626 linhas em 2.3s
+  dim_ies: 4,515 linhas em 0.1s
+  dim_indicador: 76 linhas em 0.1s
+  ref_populacao_uf: 432 linhas em 0.1s
+  fato_indicadores: 1,019,793 linhas em 3.1s
+  fato_enade: 35,282 linhas em 0.5s
+  agg_painel: 1,741 linhas em 0.1s
+  agg_brasil_ano: 64 linhas em 0.0s
+  agg_uf_ano: 432 linhas em 0.1s
+  agg_perfil_ingressantes: 64 linhas em 0.1s
+  agg_area_ano: 336 linhas em 0.1s
+  agg_enade_resumo: 115 linhas em 0.1s
+  agg_enade_curso: 45,553 linhas em 0.9s
+  chaves, índices e visões materializadas: 11.9s
+  usuário painel_leitura: somente SELECT no esquema dw
+
+Supabase: 1,296,620 linhas em 21.4s; banco ocupa 197.3 MB
+  montando documentos...
+  fatos_cursos: 52,674 documentos em 53.1s
+  enade_inscritos: 35,282 documentos em 36.8s
+  populacao_uf: 432 documentos em 2.0s
+  dim_curso: 182,626 documentos em 181.1s
+  dim_ies: 4,515 documentos em 2.2s
+  dim_local: 5,575 documentos em 7.0s
+  dim_indicador: 76 documentos em 1.0s
+  dim_tempo: 16 documentos em 0.0s
+  agg_painel: 1,741 documentos em 4.0s
+  agg_brasil_ano: 64 documentos em 0.0s
+  agg_uf_ano: 432 documentos em 1.9s
+  agg_perfil_ingressantes: 64 documentos em 0.9s
+  agg_area_ano: 336 documentos em 2.0s
+  agg_enade_resumo: 115 documentos em 1.0s
+  agg_enade_curso: 45,553 documentos em 47.1s
+  índices: 3.7s
+
+MongoDB: 329,501 documentos em 382.6s; 178.5 MB
+  dim_tempo: 16 linhas em 0.0s
+  dim_local: 5,575 linhas em 0.2s
+  dim_curso: 182,626 linhas em 2.7s
+  dim_ies: 4,515 linhas em 0.1s
+  dim_indicador: 76 linhas em 0.1s
+  ref_populacao_uf: 432 linhas em 0.1s
+  fato_indicadores: 1,019,793 linhas em 3.3s
+  fato_enade: 35,282 linhas em 0.4s
+  agg_painel: 1,741 linhas em 0.1s
+  agg_brasil_ano: 64 linhas em 0.1s
+  agg_uf_ano: 432 linhas em 0.1s
+  agg_perfil_ingressantes: 64 linhas em 0.1s
+  agg_area_ano: 336 linhas em 0.1s
+  agg_enade_resumo: 115 linhas em 0.1s
+  agg_enade_curso: 45,553 linhas em 0.9s
+  chaves, índices e visões materializadas: 10.6s
+  usuário painel_leitura: somente SELECT no esquema dw
+
+Supabase: 1,296,620 linhas em 20.2s; banco ocupa 197.5 MB
+  montando documentos...
+  fatos_cursos: 52,674 documentos em 43.1s
+  enade_inscritos: 35,282 documentos em 33.9s
+  populacao_uf: 432 documentos em 2.0s
+  dim_curso: 182,626 documentos em 176.2s
+  dim_ies: 4,515 documentos em 1.3s
+  dim_local: 5,575 documentos em 2.1s
+  dim_indicador: 76 documentos em 2.9s
+  dim_tempo: 16 documentos em 0.0s
+  agg_painel: 1,741 documentos em 4.0s
+  agg_brasil_ano: 64 documentos em 0.0s
+  agg_uf_ano: 432 documentos em 1.8s
+  agg_perfil_ingressantes: 64 documentos em 1.0s
+  agg_area_ano: 336 documentos em 2.0s
+  agg_enade_resumo: 115 documentos em 0.9s
+  agg_enade_curso: 45,553 documentos em 28.0s
+  índices: 6.6s
+
+MongoDB: 329,501 documentos em 344.1s; 179.5 MB
+  dim_tempo: 16 linhas em 0.1s
+  dim_local: 5,575 linhas em 0.2s
+  dim_curso: 182,626 linhas em 2.4s
+  dim_ies: 4,515 linhas em 0.1s
+  dim_indicador: 76 linhas em 0.1s
+  ref_populacao_uf: 432 linhas em 0.1s
+  fato_indicadores: 1,019,793 linhas em 2.6s
+  fato_enade: 35,282 linhas em 0.6s
+  agg_painel: 1,741 linhas em 0.1s
+  agg_brasil_ano: 64 linhas em 0.0s
+  agg_uf_ano: 432 linhas em 0.1s
+  agg_perfil_ingressantes: 64 linhas em 0.0s
+  agg_area_ano: 336 linhas em 0.1s
+  agg_enade_resumo: 115 linhas em 0.1s
+  agg_enade_curso: 45,553 linhas em 1.0s
+  chaves, índices e visões materializadas: 11.5s
+  usuário painel_leitura: somente SELECT no esquema dw
+
+Supabase: 1,296,620 linhas em 20.7s; banco ocupa 197.6 MB
+  montando documentos...
+  fatos_cursos: 52,674 documentos em 46.9s
+  enade_inscritos: 35,282 documentos em 36.9s
+  populacao_uf: 432 documentos em 2.0s
+  dim_curso: 182,626 documentos em 138.2s
+  dim_ies: 4,515 documentos em 5.1s
+  dim_local: 5,575 documentos em 2.9s
+  dim_indicador: 76 documentos em 2.1s
+  dim_tempo: 16 documentos em 0.0s
+  agg_painel: 1,741 documentos em 4.0s
+  agg_brasil_ano: 64 documentos em 0.0s
+  agg_uf_ano: 432 documentos em 1.8s
+  agg_perfil_ingressantes: 64 documentos em 0.9s
+  agg_area_ano: 336 documentos em 1.9s
+  agg_enade_resumo: 115 documentos em 1.0s
+  agg_enade_curso: 45,553 documentos em 47.1s
+  índices: 3.2s
+
+MongoDB: 329,501 documentos em 330.7s; 180.4 MB
+  dim_tempo: 16 linhas em 0.0s
+  dim_local: 5,575 linhas em 0.2s
+  dim_curso: 182,626 linhas em 2.6s
+  dim_ies: 4,515 linhas em 0.1s
+  dim_indicador: 76 linhas em 0.1s
+  ref_populacao_uf: 432 linhas em 0.1s
+  fato_indicadores: 1,019,793 linhas em 4.0s
+  fato_enade: 35,282 linhas em 0.4s
+  agg_painel: 1,741 linhas em 0.1s
+  agg_brasil_ano: 64 linhas em 0.0s
+  agg_uf_ano: 432 linhas em 0.1s
+  agg_perfil_ingressantes: 64 linhas em 0.1s
+  agg_area_ano: 336 linhas em 0.1s
+  agg_enade_resumo: 115 linhas em 0.1s
+  agg_enade_curso: 45,553 linhas em 1.0s
+  chaves, índices e visões materializadas: 11.5s
+  usuário painel_leitura: somente SELECT no esquema dw
+
+Supabase: 1,296,620 linhas em 22.0s; banco ocupa 197.7 MB
+  montando documentos...
+  fatos_cursos: 52,674 documentos em 55.3s
+  enade_inscritos: 35,282 documentos em 36.8s
+  populacao_uf: 432 documentos em 2.0s
+  dim_curso: 182,626 documentos em 184.2s
+  dim_ies: 4,515 documentos em 5.1s
+  dim_local: 5,575 documentos em 6.7s
+  dim_indicador: 76 documentos em 0.9s
+  dim_tempo: 16 documentos em 0.0s
+  agg_painel: 1,741 documentos em 4.0s
+  agg_brasil_ano: 64 documentos em 0.0s
+  agg_uf_ano: 432 documentos em 1.9s
+  agg_perfil_ingressantes: 64 documentos em 1.0s
+  agg_area_ano: 336 documentos em 1.9s
+  agg_enade_resumo: 115 documentos em 1.0s
+  agg_enade_curso: 45,553 documentos em 47.0s
+  índices: 3.2s
+
+MongoDB: 329,501 documentos em 386.7s; 179.8 MB
+  dim_tempo: 16 linhas em 0.1s
+  dim_local: 5,575 linhas em 0.2s
+  dim_curso: 182,626 linhas em 2.8s
+  dim_ies: 4,515 linhas em 0.1s
+  dim_indicador: 76 linhas em 0.1s
+  ref_populacao_uf: 432 linhas em 0.1s
+  fato_indicadores: 1,019,793 linhas em 3.8s
+  fato_enade: 35,282 linhas em 0.5s
+  agg_painel: 1,741 linhas em 0.1s
+  agg_brasil_ano: 64 linhas em 0.1s
+  agg_uf_ano: 432 linhas em 0.1s
+  agg_perfil_ingressantes: 64 linhas em 0.1s
+  agg_area_ano: 336 linhas em 0.1s
+  agg_enade_resumo: 115 linhas em 0.1s
+  agg_enade_curso: 45,553 linhas em 1.1s
+  chaves, índices e visões materializadas: 12.1s
+  usuário painel_leitura: somente SELECT no esquema dw
+
+Supabase: 1,296,620 linhas em 22.6s; banco ocupa 197.5 MB
+  montando documentos...
+  fatos_cursos: 52,674 documentos em 32.2s
+  enade_inscritos: 35,282 documentos em 30.7s
+  populacao_uf: 432 documentos em 2.1s
+  dim_curso: 182,626 documentos em 176.1s
+  dim_ies: 4,515 documentos em 5.1s
+  dim_local: 5,575 documentos em 6.8s
+  dim_indicador: 76 documentos em 1.1s
+  dim_tempo: 16 documentos em 0.0s
+  agg_painel: 1,741 documentos em 3.9s
+  agg_brasil_ano: 64 documentos em 0.0s
+  agg_uf_ano: 432 documentos em 2.0s
+  agg_perfil_ingressantes: 64 documentos em 0.9s
+  agg_area_ano: 336 documentos em 2.0s
+  agg_enade_resumo: 115 documentos em 1.1s
+  agg_enade_curso: 45,553 documentos em 46.9s
+  índices: 4.7s
+
+MongoDB: 329,501 documentos em 353.9s; 179.1 MB
+  dim_tempo: 16 linhas em 0.1s
+  dim_local: 5,575 linhas em 0.2s
+  dim_curso: 182,626 linhas em 2.4s
+  dim_ies: 4,515 linhas em 0.1s
+  dim_indicador: 76 linhas em 0.1s
+  ref_populacao_uf: 432 linhas em 0.1s
+  fato_indicadores: 1,019,793 linhas em 2.9s
+  fato_enade: 35,282 linhas em 0.5s
+  agg_painel: 1,741 linhas em 0.1s
+  agg_brasil_ano: 64 linhas em 0.1s
+  agg_uf_ano: 432 linhas em 0.1s
+  agg_perfil_ingressantes: 64 linhas em 0.1s
+  agg_area_ano: 336 linhas em 0.1s
+  agg_enade_resumo: 115 linhas em 0.1s
+  agg_enade_curso: 45,553 linhas em 0.9s
+  chaves, índices e visões materializadas: 11.7s
+  usuário painel_leitura: somente SELECT no esquema dw
+
+Supabase: 1,296,620 linhas em 21.0s; banco ocupa 197.8 MB
+  montando documentos...
+  fatos_cursos: 52,674 documentos em 54.1s
+  enade_inscritos: 35,282 documentos em 12.9s
+  populacao_uf: 432 documentos em 1.9s
+  dim_curso: 182,626 documentos em 184.1s
+  dim_ies: 4,515 documentos em 5.0s
+  dim_local: 5,575 documentos em 5.8s
+  dim_indicador: 76 documentos em 0.1s
+  dim_tempo: 16 documentos em 0.9s
+  agg_painel: 1,741 documentos em 4.1s
+  agg_brasil_ano: 64 documentos em 0.1s
+  agg_uf_ano: 432 documentos em 1.8s
+  agg_perfil_ingressantes: 64 documentos em 1.1s
+  agg_area_ano: 336 documentos em 1.9s
+  agg_enade_resumo: 115 documentos em 1.0s
+  agg_enade_curso: 45,553 documentos em 35.0s
+  índices: 3.8s
+
+MongoDB: 329,501 documentos em 349.8s; 179.2 MB

@@ -1,0 +1,29 @@
+[E9] As 10 consultas: Spark SQL (recorte) × Supabase × MongoDB Atlas — tempo no cliente.
+18:42:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+  E9 Q01 ok
+  E9 Q02 ok
+  E9 Q03 ok
+  E9 Q04 ok
+  E9 Q05 ok
+  E9 Q06 ok
+  E9 Q07 ok
+  E9 Q08 ok
+  E9 Q09 ok
+  E9 Q10 ok
+[E10] Latência de rede: SELECT 1 (Postgres) e ping (MongoDB).
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/benchmarks/executar.py", line 274, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/benchmarks/executar.py", line 269, in main
+    EXPERIMENTOS[e](a.repeticoes)
+  File "/workspace/benchmarks/executar.py", line 204, in E10
+    ms_pg = SC.latencia(conn)
+            ^^^^^^^^^^^^^^^^^
+  File "/workspace/supabase/consultas.py", line 54, in latencia
+    cur.execute("select 1")
+  File "/opt/venv/lib/python3.12/site-packages/psycopg/cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.DuplicatePreparedStatement: prepared statement "_pg3_0" already exists

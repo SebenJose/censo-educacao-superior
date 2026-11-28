@@ -31,6 +31,30 @@ UF_REGIAO = {**{u: "Norte" for u in ("RO", "AC", "AM", "RR", "PA", "AP", "TO")},
 st.set_page_config(page_title="Ensino superior no Brasil", page_icon="🎓", layout="wide")
 
 
+@st.cache_data
+def malha_para_plotly() -> dict:
+    """Malha de UFs do IBGE com os anéis no sentido que o Plotly espera.
+
+    A malha segue a RFC 7946 (anel externo anti-horário), mas o Plotly desenha com d3-geo, que exige o anel
+    externo no sentido horário; sem inverter, cada estado vira "o mundo menos o estado" e o mapa fica um
+    retângulo de uma cor só.
+    """
+    def area(anel):  # área com sinal (shoelace): > 0 = anti-horário
+        return sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(anel, anel[1:])) / 2
+
+    def ajustar(poligono):  # externo horário, buracos anti-horários
+        return [anel[::-1] if (area(anel) > 0) == (i == 0) else anel for i, anel in enumerate(poligono)]
+
+    geo = json.loads(MALHA.read_text(encoding="utf-8"))
+    for f in geo["features"]:
+        g = f["geometry"]
+        if g["type"] == "Polygon":
+            g["coordinates"] = ajustar(g["coordinates"])
+        elif g["type"] == "MultiPolygon":
+            g["coordinates"] = [ajustar(p) for p in g["coordinates"]]
+    return geo
+
+
 # ======================================================================= conexões (reaproveitadas)
 @st.cache_resource(show_spinner="Conectando ao Supabase…")
 def conexao_postgres():
@@ -57,16 +81,32 @@ def fonte(nome: str):
     return FonteMongo(conexao_mongo())
 
 
+def na_fonte(nome: str, acao):
+    """Executa `acao(fonte)` e, se a conexão do Postgres tiver caído, reconecta e tenta mais uma vez.
+
+    A conexão fica em st.cache_resource; o pooler do Supabase a encerra depois de um tempo ocioso e o
+    psycopg só percebe na consulta seguinte (OperationalError "SSL SYSCALL error: EOF detected").
+    """
+    import psycopg
+    try:
+        return acao(fonte(nome))
+    except psycopg.OperationalError:
+        if not nome.startswith("Supabase"):
+            raise
+        conexao_postgres.clear()
+        return acao(fonte(nome))
+
+
 # ======================================================================= consultas com cache
 @st.cache_data(ttl=600, show_spinner=False)
 def consultar(nome_fonte: str, metodo: str, filtros: Filtros) -> tuple[pd.DataFrame, float, str]:
-    df, ms = getattr(fonte(nome_fonte), metodo)(filtros)
+    df, ms = na_fonte(nome_fonte, lambda f: getattr(f, metodo)(filtros))
     return df, ms, datetime.now().strftime("%H:%M:%S")
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def intervalo_anos(nome_fonte: str) -> tuple[int, int]:
-    a, b = fonte(nome_fonte).anos()
+    a, b = na_fonte(nome_fonte, lambda f: f.anos())
     return int(a), int(b)
 
 
@@ -171,7 +211,7 @@ with aba_analises:
         titulo = (f"Em {anos[1]}, {topo.sg_uf} tem {topo.tx_mat_100mil / base.tx_mat_100mil:.1f}× mais matrículas "
                   f"por habitante que {base.sg_uf}")
         if MALHA.exists():
-            geo = json.loads(MALHA.read_text(encoding="utf-8"))
+            geo = malha_para_plotly()
             fig = px.choropleth(uf, geojson=geo, locations="co_uf", featureidkey="properties.codarea",
                                 color="tx_mat_100mil", hover_name="sg_uf", color_continuous_scale="Blues",
                                 labels={"tx_mat_100mil": "Matrículas por<br>100 mil hab."}, title=titulo)

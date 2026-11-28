@@ -1,0 +1,30 @@
+Sort  (cost=1848.85..1849.09 rows=96 width=100) (actual time=20.245..20.250 rows=20 loops=1)
+  Sort Key: t.ano, e.ds_rede, f.ds_modalidade_enade
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=561
+  ->  HashAggregate  (cost=1843.05..1845.69 rows=96 width=100) (actual time=20.212..20.227 rows=20 loops=1)
+        Group Key: t.ano, e.ds_rede, f.ds_modalidade_enade
+        Batches: 1  Memory Usage: 32kB
+        Buffers: shared hit=561
+        ->  Hash Join  (cost=190.95..1225.62 rows=35282 width=28) (actual time=0.860..13.197 rows=35282 loops=1)
+              Hash Cond: (f.sk_ies = e.sk_ies)
+              Buffers: shared hit=561
+              ->  Hash Join  (cost=1.36..943.33 rows=35282 width=24) (actual time=0.020..7.774 rows=35282 loops=1)
+                    Hash Cond: (f.sk_tempo = t.sk_tempo)
+                    Buffers: shared hit=473
+                    ->  Seq Scan on fato_enade f  (cost=0.00..824.82 rows=35282 width=24) (actual time=0.007..2.405 rows=35282 loops=1)
+                          Buffers: shared hit=472
+                    ->  Hash  (cost=1.16..1.16 rows=16 width=4) (actual time=0.009..0.010 rows=16 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on dim_tempo t  (cost=0.00..1.16 rows=16 width=4) (actual time=0.004..0.006 rows=16 loops=1)
+                                Buffers: shared hit=1
+              ->  Hash  (cost=133.15..133.15 rows=4515 width=12) (actual time=0.831..0.832 rows=4515 loops=1)
+                    Buckets: 8192  Batches: 1  Memory Usage: 260kB
+                    Buffers: shared hit=88
+                    ->  Seq Scan on dim_ies e  (cost=0.00..133.15 rows=4515 width=12) (actual time=0.005..0.376 rows=4515 loops=1)
+                          Buffers: shared hit=88
+Planning:
+  Buffers: shared hit=8
+Planning Time: 0.241 ms
+Execution Time: 20.303 ms

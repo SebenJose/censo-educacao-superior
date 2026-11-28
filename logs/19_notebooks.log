@@ -1,0 +1,19 @@
+== 01_ingestao 19:24:09
+[NbConvertApp] Converting notebook 01_ingestao.ipynb to notebook
+[NbConvertApp] Writing 28297 bytes to 01_ingestao.ipynb
+== 02_silver 19:28:59
+[NbConvertApp] Converting notebook 02_silver.ipynb to notebook
+[NbConvertApp] Writing 57824 bytes to 02_silver.ipynb
+== 03_gold 19:35:33
+[NbConvertApp] Converting notebook 03_gold.ipynb to notebook
+[NbConvertApp] Writing 335898 bytes to 03_gold.ipynb
+== 04_supabase_mongodb 19:39:34
+[NbConvertApp] Converting notebook 04_supabase_mongodb.ipynb to notebook
+[NbConvertApp] Writing 39430 bytes to 04_supabase_mongodb.ipynb
+== 05_benchmarks 19:46:19
+[NbConvertApp] Converting notebook 05_benchmarks.ipynb to notebook
+[NbConvertApp] Writing 21854 bytes to 05_benchmarks.ipynb
+== 06_visualizacoes 19:46:21
+[NbConvertApp] Converting notebook 06_visualizacoes.ipynb to notebook
+[NbConvertApp] Writing 926381 bytes to 06_visualizacoes.ipynb
+== fim 19:47:08

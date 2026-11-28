@@ -1,0 +1,101 @@
+16:21:40 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Bronze: hdfs://namenode:8020/datalake/bronze
+Silver: hdfs://namenode:8020/datalake/silver
+
+[Censo – cursos]
+16:22:18 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+  [censo] Nomes de colunas em MAIÚSCULAS com prefixos INEP: 3,851,933 linhas
+  [censo] Tipos: tudo VARCHAR no bronze: 0 linhas
+  [censo] CO_CINE_ROTULO com aspas duplicadas (ex.: """0011A09"""): 3,507,242 linhas
+  [censo] Marcador '.' (não aplicável) em campos numéricos: 0 linhas
+  [censo] Cursos sequenciais de formação específica (TP_NIVEL_ACADEMICO=2): 1,732 linhas
+16:22:45 WARN DAGScheduler: Broadcasting large task binary with size 1439.0 KiB
+16:23:13 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+16:23:29 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+  [censo] Linhas duplicadas exatas: 0 linhas
+16:23:31 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+16:23:33 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+  [censo] Chave (ano, curso, município, dimensão) repetida com conteúdo diferent: 0 linhas
+16:23:34 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+16:23:35 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+  [censo] TP_DIMENSAO=3: EAD 'somente nível Brasil' repete o curso EAD sem aluno: 64,381 linhas
+  [censo] TP_DIMENSAO=4: EAD ofertado no exterior (sem UF): 2,242 linhas
+16:23:36 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+16:23:38 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+16:23:40 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+16:23:40 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+  [censo] Categorias administrativas 6/8/9 (particular/comunitária/confessional): 39,953 linhas
+16:23:42 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+  [censo] TP_REDE ausente (praticamente todo o ano de 2013): 64,715 linhas
+16:23:44 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+  [censo] UF ausente em cursos presenciais/EAD por município: 13 linhas
+16:23:46 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+  [censo] Sigla de UF divergente do código IBGE: 0 linhas
+16:23:49 WARN DAGScheduler: Broadcasting large task binary with size 2.4 MiB
+  [censo] Contagens negativas: 0 linhas
+  [censo] Soma feminino+masculino ≠ total de ingressantes: 0 linhas
+  [censo] Soma das faixas etárias ≠ total de matrículas: 0 linhas
+  [censo] Concluintes acima do estoque de matrículas: 0 linhas
+16:23:53 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+  [censo] Área CINE ausente: 0 linhas
+  [censo] QT_MAT nulo em linhas que deveriam ter alunos: 0 linhas
+  [censo] Escola de origem do ingressante (QT_ING_PROCESC*) zerada em 2009 e par: 51,841 linhas
+  [censo] IN_GRATUITO ausente (não coletado em 2009): 51,841 linhas
+16:23:57 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+16:23:59 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+16:23:59 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+  [censo] Cursos com matrículas extremas (IQR em log1p, por modalidade): 79,408 linhas
+16:24:04 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+16:24:04 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+16:24:04 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+16:24:11 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+16:24:12 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+16:24:12 WARN DAGScheduler: Broadcasting large task binary with size 2.5 MiB
+16:24:57 WARN DAGScheduler: Broadcasting large task binary with size 2.5 MiB
+  [censo] Códigos numéricos sem rótulo (rede, categoria, organização, grau, moda: 3,850,201 linhas
+  ⏱ censo: 168.6 s
+
+[IBGE – população e municípios]
+  [ibge] População ausente nos anos [2023] (sem estimativa publicada): 27 linhas
+16:25:03 WARN DAGScheduler: Broadcasting large task binary with size 2.5 MiB
+16:25:07 WARN DAGScheduler: Broadcasting large task binary with size 2.5 MiB
+  [censo] Código de município do INEP sem correspondência na tabela IBGE: 9,603 linhas
+16:25:10 WARN DAGScheduler: Broadcasting large task binary with size 2.5 MiB
+16:25:13 WARN DAGScheduler: Broadcasting large task binary with size 2.5 MiB
+  [integracao] Linhas do Censo sem população (chave UF×ano): 2,256 linhas
+  ⏱ ibge: 16.1 s
+
+[ENADE]
+  [enade] Notas com vírgula decimal/strings e '.' como ausente: 2,415,570 linhas
+  [enade] Notas fora do domínio 0–100: 0 linhas
+  [enade] Inscritos ausentes, eliminados ou com prova em branco/desconsiderada: 413,788 linhas
+  [enade] Presentes sem nota geral: 824 linhas
+  [enade] Atributos de curso repetidos 1×estudante no arquivo arq1: 0 linhas
+16:25:29 WARN DAGScheduler: Broadcasting large task binary with size 2.5 MiB
+16:25:34 WARN DAGScheduler: Broadcasting large task binary with size 2.7 MiB
+16:25:40 WARN DAGScheduler: Broadcasting large task binary with size 2.7 MiB
+16:25:44 WARN DAGScheduler: Broadcasting large task binary with size 2.7 MiB
+  [integracao] Inscritos ENADE sem curso no arquivo de cursos do ENADE (arq1): 0 linhas
+  [integracao] Inscritos ENADE cujo CO_CURSO não aparece no Censo do mesmo ano: 4,298 linhas
+  [enade] Sexo fora de {M,F} (ex.: código 9/N): 3 linhas
+  [enade] Idade ausente ou implausível (<16 ou >90): 603 linhas
+  ⏱ enade: 35.0 s
+
+[gravando silver]
+16:25:52 WARN DAGScheduler: Broadcasting large task binary with size 2.5 MiB
+16:25:56 WARN DAGScheduler: Broadcasting large task binary with size 2.5 MiB
+16:26:03 WARN DAGScheduler: Broadcasting large task binary with size 2.7 MiB
+  ⏱ gravar censo_cursos: 32.4 s
+  ⏱ gravar censo_indicadores: 49.9 s
+16:27:15 WARN DAGScheduler: Broadcasting large task binary with size 2.9 MiB
+  ⏱ gravar enade: 13.6 s
+  [parte2] Tabela de cursos em formato largo (77 indicadores QT_* por linha): 72,907,863 linhas
+  censo_cursos: 3,850,201 linhas
+  censo_indicadores: 72,907,863 linhas
+  enade_desempenho: 2,415,570 linhas
+  enade_perfil_curso: 45,553 linhas
+  populacao_uf: 432 linhas
+  municipios: 5,571 linhas
+
+Base da Parte 2: 75,323,433 linhas (censo_indicadores + enade_desempenho)
+Log: reports/log_limpeza_spark.csv (36 decisões) | tempos: {'censo': 168.601, 'ibge': 16.116, 'enade': 34.97, 'gravar censo_cursos': 32.382, 'gravar censo_indicadores': 49.94, 'gravar enade': 13.648}

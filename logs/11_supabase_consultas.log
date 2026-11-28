@@ -1,0 +1,14 @@
+latência (SELECT 1): 22.2 ms
+Q01: 32 linhas em 159 ms — Ingressantes e matrículas por ano e modalidade (P1)
+Q02: 432 linhas em 106 ms — Matrículas por 100 mil habitantes e posição de cada UF no ano (P2)
+Q03: 16 linhas em 50 ms — Desigualdade regional da taxa de matrículas por ano: razão máx./mín. e coeficiente de variação (P2)
+Q04: 16 linhas em 60 ms — Peso da rede privada e dos programas FIES e PROUNI no ingresso (P3)
+Q05: 32 linhas em 423 ms — Perfil do ingressante por ano e modalidade: % feminino, % PPI e % com 25 anos ou mais (P4)
+Q06: 20 linhas em 41 ms — Desempenho no ENADE por rede e modalidade: nota média e ausência (P5)
+Q07: 10 linhas em 57 ms — As 10 áreas específicas (CINE) que mais ganharam matrículas entre o primeiro e o último ano
+Q08: 64 linhas em 321 ms — Taxa de desvinculação (evasão) por ano, rede e modalidade
+Q09: 175 linhas em 78 ms — Participação feminina nas matrículas por área geral (CINE) e ano
+Q10: 81 linhas em 45 ms — Interiorização: % das matrículas fora das capitais, por região e ano
+EXPLAIN ANALYZE Q01: 86.2 ms no servidor
+EXPLAIN ANALYZE Q02: 35.1 ms no servidor
+EXPLAIN ANALYZE Q06: 18.4 ms no servidor

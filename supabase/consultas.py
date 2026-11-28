@@ -25,7 +25,10 @@ EXPLICAR = ["Q01", "Q02", "Q06"]
 def conectar(leitura: bool = False):
     carregar_env()
     url = os.environ.get("SUPABASE_DB_URL_LEITURA" if leitura else "SUPABASE_DB_URL") or os.environ["SUPABASE_DB_URL"]
-    return psycopg.connect(url, autocommit=True)
+    # prepare_threshold=None: o pooler do Supabase em modo transação (porta 6543, usado pelo usuário somente
+    # leitura) não mantém prepared statements entre transações; sem isso, a 6ª execução da mesma consulta
+    # falha com DuplicatePreparedStatement.
+    return psycopg.connect(url, autocommit=True, prepare_threshold=None)
 
 
 def executar(conn, nome: str) -> tuple[pd.DataFrame, float]:

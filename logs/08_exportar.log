@@ -1,0 +1,17 @@
+16:36:41 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+  dim_tempo: 16 linhas
+  dim_local: 5,575 linhas
+  dim_curso: 182,626 linhas
+  dim_ies: 4,515 linhas
+  dim_indicador: 76 linhas
+  ref_populacao_uf: 432 linhas
+  fato_indicadores: 1,019,793 linhas
+  fato_enade: 35,282 linhas
+  agg_brasil_ano: 64 linhas
+  agg_uf_ano: 432 linhas
+  agg_perfil_ingressantes: 64 linhas
+  agg_area_ano: 336 linhas
+  agg_enade_resumo: 115 linhas
+  agg_enade_curso: 45,553 linhas
+  agg_painel: 1,741 linhas
+exportado para /workspace/data/servico

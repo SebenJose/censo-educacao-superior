@@ -41,18 +41,22 @@ class Monitor:
                 except psutil.Error:
                     pass
             self.pico_mb = max(self.pico_mb, rss / 2**20)
-            time.sleep(self.intervalo)
+            self._parar.wait(self.intervalo)  # acorda na hora quando o trecho medido termina
 
     def __enter__(self):
-        self._t_ini, self._cpu_ini = time.perf_counter(), self._cpu()
+        self._cpu_ini = self._cpu()
         self._thread = threading.Thread(target=self._amostrar, daemon=True)
         self._thread.start()
+        self._t_ini = time.perf_counter()
         return self
 
     def __exit__(self, *exc):
+        # O cronômetro para ANTES de esperar a thread de amostragem: antes, o tempo incluía o restante do
+        # sleep da thread (até ~0,4 s), o que virava um piso artificial de 0,40 s no DuckDB.
+        self._t_fim = time.perf_counter()
         self._parar.set()
         self._thread.join()
-        self._t_fim, self._cpu_fim = time.perf_counter(), self._cpu()
+        self._cpu_fim = self._cpu()
 
     @property
     def tempo_s(self) -> float:

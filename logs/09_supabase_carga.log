@@ -1,0 +1,19 @@
+  dim_tempo: 16 linhas em 0.1s
+  dim_local: 5,575 linhas em 0.2s
+  dim_curso: 182,626 linhas em 2.3s
+  dim_ies: 4,515 linhas em 0.1s
+  dim_indicador: 76 linhas em 0.1s
+  ref_populacao_uf: 432 linhas em 0.1s
+  fato_indicadores: 1,019,793 linhas em 2.7s
+  fato_enade: 35,282 linhas em 0.3s
+  agg_painel: 1,741 linhas em 0.1s
+  agg_brasil_ano: 64 linhas em 0.0s
+  agg_uf_ano: 432 linhas em 0.1s
+  agg_perfil_ingressantes: 64 linhas em 0.1s
+  agg_area_ano: 336 linhas em 0.1s
+  agg_enade_resumo: 115 linhas em 0.1s
+  agg_enade_curso: 45,553 linhas em 0.8s
+  chaves, índices e visões materializadas: 8.5s
+  usuário painel_leitura: somente SELECT no esquema dw
+
+Supabase: 1,296,620 linhas em 17.1s; banco ocupa 197.0 MB

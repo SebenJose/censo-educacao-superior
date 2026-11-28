@@ -7,7 +7,8 @@
 
 Protocolo: cada configuração roda 1 vez "fria" (aquecimento, registrada com fria=True) + N repetições;
 cada execução dos experimentos Spark/pandas/DuckDB é um processo novo (caches limpos); tempo limite
-de 30 min por execução; falhas (memória, tempo, cota) são registradas como resultado.
+de 30 min e teto de memória (BENCH_LIMITE_MEMORIA_MB, padrão 6 GB de RSS) por execução; falhas (memória,
+tempo, cota) são registradas como resultado.
 Saída: uma linha por execução em benchmarks/resultados.csv.
 """
 from __future__ import annotations
@@ -17,6 +18,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -26,19 +28,55 @@ from benchmarks.registro import registrar  # noqa: E402
 from benchmarks.tarefas import FRACOES  # noqa: E402
 
 LIMITE_S = 30 * 60
+# Teto de memória (RSS da árvore de processos) por execução. Sem ele, o pandas na base inteira esgota a RAM
+# do computador e o OOM killer do sistema derruba contêineres do cluster no meio dos testes.
+LIMITE_MEMORIA_MB = int(os.environ.get("BENCH_LIMITE_MEMORIA_MB", "6144"))
+
+
+def _rss_arvore_mb(proc: "psutil.Process") -> float:
+    import psutil
+    try:
+        procs = [proc, *proc.children(recursive=True)]
+    except psutil.Error:
+        return 0.0
+    total = 0
+    for p in procs:
+        try:
+            total += p.memory_info().rss
+        except psutil.Error:
+            pass
+    return total / 2**20
 
 
 def rodar_tarefa(tarefa: str, params: dict) -> dict:
     """Roda uma execução num processo novo e devolve as métricas (ou a falha)."""
+    import psutil
     cmd = [sys.executable, "-m", "benchmarks.tarefas", tarefa, json.dumps(params)]
-    try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=LIMITE_S, cwd=RAIZ)
-    except subprocess.TimeoutExpired:
+    with tempfile.TemporaryFile("w+") as out, tempfile.TemporaryFile("w+") as err:
+        p = subprocess.Popen(cmd, stdout=out, stderr=err, text=True, cwd=RAIZ)
+        proc, inicio, estouro = psutil.Process(p.pid), time.monotonic(), None
+        while p.poll() is None:
+            if time.monotonic() - inicio > LIMITE_S:
+                estouro = "tempo"
+            elif _rss_arvore_mb(proc) > LIMITE_MEMORIA_MB:
+                estouro = "memoria"
+            if estouro:
+                for filho in proc.children(recursive=True):
+                    filho.kill()
+                p.kill()
+                p.wait()
+                break
+            time.sleep(0.25)
+        out.seek(0), err.seek(0)
+        stdout, stderr = out.read(), err.read()
+    if estouro == "tempo":
         return {"tempo_s": "falha_tempo_limite", "observacao": "passou de 30 min"}
-    linha = next((l for l in p.stdout.splitlines() if l.startswith("@@RESULTADO@@")), None)
+    if estouro == "memoria":
+        return {"tempo_s": "falha_memoria", "observacao": f"passou de {LIMITE_MEMORIA_MB} MB de RSS"}
+    linha = next((l for l in stdout.splitlines() if l.startswith("@@RESULTADO@@")), None)
     if linha:
         return json.loads(linha.removeprefix("@@RESULTADO@@"))
-    erro = (p.stderr or "")[-2000:]
+    erro = (stderr or "")[-2000:]
     falha = "falha_memoria" if (p.returncode in (137, -9) or "MemoryError" in erro or "OutOfMemory" in erro
                                 or "Cannot allocate" in erro) else "falha"
     return {"tempo_s": falha, "observacao": erro.strip().splitlines()[-1][:300] if erro.strip() else f"código {p.returncode}"}

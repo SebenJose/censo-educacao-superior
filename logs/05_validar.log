@@ -1,0 +1,13 @@
+16:31:01 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[1] qualidade da silver
+16:31:38 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[2] silver Spark × Parte 1
+  1376/1376 verificações batem
+[3] log de limpeza
+  35/35 verificações batem
+[4] gold Spark × Parte 1
+  62/62 verificações batem
+[5] estrela × agregados
+  80/80 verificações batem
+
+Tudo bate.

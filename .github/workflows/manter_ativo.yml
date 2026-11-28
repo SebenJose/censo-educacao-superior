@@ -1,0 +1,46 @@
+# Mantém a camada de serviço ativa até a apresentação.
+# O Supabase gratuito pausa após 7 dias sem uso e o MongoDB Atlas M0 após 60 dias sem conexões.
+# A cada 3 dias, este workflow faz uma consulta leve nos dois bancos com os usuários SOMENTE LEITURA.
+#
+# Segredos necessários (Settings → Secrets and variables → Actions):
+#   SUPABASE_DB_URL_LEITURA   mesma string do .env
+#   MONGODB_URI_LEITURA       mesma string do .env
+#   PAINEL_URL (opcional)     link do Streamlit Community Cloud, para acordar o painel também
+name: manter-servicos-ativos
+
+on:
+  schedule:
+    - cron: "17 11 */3 * *"   # a cada 3 dias, 08:17 em Brasília
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PAINEL_URL: ${{ secrets.PAINEL_URL }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "psycopg[binary]==3.2.3" "pymongo[srv]==4.10.1"
+      - name: Consulta leve no Supabase e no MongoDB Atlas
+        env:
+          SUPABASE_DB_URL_LEITURA: ${{ secrets.SUPABASE_DB_URL_LEITURA }}
+          MONGODB_URI_LEITURA: ${{ secrets.MONGODB_URI_LEITURA }}
+        run: |
+          python - <<'EOF'
+          import os, psycopg
+          from pymongo import MongoClient
+          with psycopg.connect(os.environ["SUPABASE_DB_URL_LEITURA"], connect_timeout=30) as c:
+              n = c.execute("select count(*) from dw.dim_tempo").fetchone()[0]
+              print("Supabase ativo, dim_tempo:", n)
+          m = MongoClient(os.environ["MONGODB_URI_LEITURA"], serverSelectionTimeoutMS=30000)
+          print("MongoDB Atlas ativo:", m.admin.command("ping"))
+          EOF
+      - name: Acorda o painel no Streamlit Community Cloud
+        if: ${{ env.PAINEL_URL != '' }}
+        run: curl -fsS -o /dev/null -w "painel HTTP %{http_code}\n" "$PAINEL_URL" || true

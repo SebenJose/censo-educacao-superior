@@ -1,0 +1,2 @@
+caminho,data,total_bytes,arquivos,diretorios,blocos,replicacao_media,blocos_sub_replicados,blocos_corrompidos,blocos_faltando,datanodes,fator_replicacao_padrao,status,blocos_no_172.25.0.3,blocos_no_172.25.0.5
+/datalake/bronze,2026-11-28T22:28:56+00:00,3087337304,110,60,122,2.0,0,0,0,2,2,HEALTHY,122,122

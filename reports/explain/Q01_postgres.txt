@@ -1,0 +1,43 @@
+Sort  (cost=11896.58..11896.66 rows=32 width=28) (actual time=90.625..90.631 rows=32 loops=1)
+  Sort Key: t.ano, c.ds_modalidade_ensino
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=28860
+  ->  HashAggregate  (cost=11895.46..11895.78 rows=32 width=28) (actual time=90.601..90.610 rows=32 loops=1)
+        Group Key: t.ano, c.ds_modalidade_ensino
+        Batches: 1  Memory Usage: 24kB
+        Buffers: shared hit=28860
+        ->  Nested Loop  (cost=120.79..11492.90 rows=26837 width=30) (actual time=1.989..77.907 rows=85631 loops=1)
+              Buffers: shared hit=28860
+              ->  Hash Join  (cost=120.36..9712.83 rows=26837 width=24) (actual time=1.971..48.058 rows=85631 loops=1)
+                    Hash Cond: (f.sk_tempo = t.sk_tempo)
+                    Buffers: shared hit=17080
+                    ->  Nested Loop  (cost=119.00..9622.36 rows=26837 width=24) (actual time=1.954..38.679 rows=85631 loops=1)
+                          Buffers: shared hit=17079
+                          ->  Seq Scan on dim_indicador i  (cost=0.00..2.95 rows=2 width=16) (actual time=0.008..0.019 rows=2 loops=1)
+                                Filter: (codigo = ANY ('{qt_ing,qt_mat}'::text[]))
+                                Rows Removed by Filter: 74
+                                Buffers: shared hit=2
+                          ->  Bitmap Heap Scan on fato_indicadores f  (cost=119.00..4673.74 rows=13597 width=12) (actual time=1.950..15.517 rows=42816 loops=2)
+                                Recheck Cond: (sk_indicador = i.sk_indicador)
+                                Heap Blocks: exact=16998
+                                Buffers: shared hit=17077
+                                ->  Bitmap Index Scan on ix_fato_indicador_tempo  (cost=0.00..115.60 rows=13597 width=0) (actual time=1.058..1.058 rows=42816 loops=2)
+                                      Index Cond: (sk_indicador = i.sk_indicador)
+                                      Buffers: shared hit=79
+                    ->  Hash  (cost=1.16..1.16 rows=16 width=4) (actual time=0.012..0.012 rows=16 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on dim_tempo t  (cost=0.00..1.16 rows=16 width=4) (actual time=0.007..0.009 rows=16 loops=1)
+                                Buffers: shared hit=1
+              ->  Memoize  (cost=0.43..0.45 rows=1 width=14) (actual time=0.000..0.000 rows=1 loops=85631)
+                    Cache Key: f.sk_curso
+                    Cache Mode: logical
+                    Hits: 82686  Misses: 2945  Evictions: 0  Overflows: 0  Memory Usage: 331kB
+                    Buffers: shared hit=11780
+                    ->  Index Scan using dim_curso_pkey on dim_curso c  (cost=0.42..0.44 rows=1 width=14) (actual time=0.002..0.002 rows=1 loops=2945)
+                          Index Cond: (sk_curso = f.sk_curso)
+                          Buffers: shared hit=11780
+Planning:
+  Buffers: shared hit=24
+Planning Time: 0.508 ms
+Execution Time: 90.705 ms

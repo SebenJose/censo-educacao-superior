@@ -1,0 +1,389 @@
+{
+ "explainVersion": "2",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "dw_censo_superior.enade_inscritos",
+     "parsedQuery": {},
+     "indexFilterSet": false,
+     "queryHash": "2A9ADCA5",
+     "planCacheShapeHash": "2A9ADCA5",
+     "planCacheKey": "586A79C1",
+     "optimizationTimeMillis": 0,
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "queryPlan": {
+       "stage": "GROUP",
+       "planNodeId": 3,
+       "inputStage": {
+        "stage": "COLLSCAN",
+        "planNodeId": 1,
+        "filter": {},
+        "direction": "forward"
+       }
+      },
+      "slotBasedPlan": {
+       "slots": "$$RESULT=s26 env: {  }",
+       "stages": "[3] project [s26 = newObj(\"_id\", s21, \"n_inscritos\", s22, \"n_notas_validas\", s23, \"nt_ger_media\", s24, \"ausentes\", s25)] \n[3] project [s21 = newObj(\"ano\", s9, \"ds_rede\", s10, \"ds_modalidade_enade\", s2), s22 = (convert ( s16, int32) ?: s16), s23 = doubleDoubleSumFinalize(s17), s24 = \n    if (s19 == 0ll) \n    then null \n    else (doubleDoubleSumFinalize(s18) / s19) \n, s25 = doubleDoubleSumFinalize(s20)] \n[3] group [s9, s10, s2] [s16 = count(), s17 = aggDoubleDoubleSum(\n    if (((s3 <=> true) == 0) ?: (exists(s3) && typeMatch(s3, -65))) \n    then 1 \n    else 0 \n), s18 = aggDoubleDoubleSum(\n    if (((s3 <=> true) == 0) ?: (exists(s3) && typeMatch(s3, -65))) \n    then s4 \n    else null \n), s19 = sum(\n    let [\n        l9.0 = \n            if (((s3 <=> true) == 0) ?: (exists(s3) && typeMatch(s3, -65))) \n            then s4 \n            else null \n    ] \n    in \n        if ((typeMatch(l9.0, 1088) ?: true) || !(isNumber(l9.0))) \n        then 0ll \n        else 1ll \n), s20 = aggDoubleDoubleSum(\n    if (((s5 <=> false) == 0) ?: (exists(s5) && typeMatch(s5, -65))) \n    then 1 \n    else 0 \n)] spillSlots[s11, s12, s13, s14, s15] mergingExprs[sum(s11), aggMergeDoubleDoubleSums(s12), aggMergeDoubleDoubleSums(s13), sum(s14), aggMergeDoubleDoubleSums(s15)] \n[3] project [s9 = traverseP(s6, lambda(l3.0) { getField(move(l3.0), \"ano\") }, 1), s10 = traverseP(s1, lambda(l4.0) { getField(move(l4.0), \"rede\") }, 1)] \n[1] scan s7 s8 none none none none none none lowPriority [s1 = ies, s2 = modalidade_enade, s3 = nota_valida, s4 = nt_ger, s5 = presente, s6 = tempo] @\"7b8ee7ab-9857-4cf1-ba47-d2de6af52b76\" true false "
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 20,
+     "executionTimeMillis": 58,
+     "totalKeysExamined": 0,
+     "totalDocsExamined": 35282,
+     "executionStages": {
+      "stage": "project",
+      "planNodeId": 3,
+      "nReturned": 20,
+      "executionTimeMillisEstimate": 57,
+      "opens": 1,
+      "closes": 1,
+      "saveState": 4,
+      "restoreState": 4,
+      "isEOF": 1,
+      "projections": {
+       "26": "newObj(\"_id\", s21, \"n_inscritos\", s22, \"n_notas_validas\", s23, \"nt_ger_media\", s24, \"ausentes\", s25) "
+      },
+      "inputStage": {
+       "stage": "project",
+       "planNodeId": 3,
+       "nReturned": 20,
+       "executionTimeMillisEstimate": 57,
+       "opens": 1,
+       "closes": 1,
+       "saveState": 4,
+       "restoreState": 4,
+       "isEOF": 1,
+       "projections": {
+        "21": "newObj(\"ano\", s9, \"ds_rede\", s10, \"ds_modalidade_enade\", s2) ",
+        "22": "(convert ( s16, int32) ?: s16) ",
+        "23": "doubleDoubleSumFinalize(s17) ",
+        "24": "\n    if (s19 == 0ll) \n    then null \n    else (doubleDoubleSumFinalize(s18) / s19) \n",
+        "25": "doubleDoubleSumFinalize(s20) "
+       },
+       "inputStage": {
+        "stage": "group",
+        "planNodeId": 3,
+        "nReturned": 20,
+        "executionTimeMillisEstimate": 57,
+        "opens": 1,
+        "closes": 1,
+        "saveState": 4,
+        "restoreState": 4,
+        "isEOF": 1,
+        "groupBySlots": [
+         9,
+         10,
+         2
+        ],
+        "expressions": {
+         "16": "count() ",
+         "17": "aggDoubleDoubleSum(\n    if (((s3 <=> true) == 0) ?: (exists(s3) && typeMatch(s3, -65))) \n    then 1 \n    else 0 \n) ",
+         "18": "aggDoubleDoubleSum(\n    if (((s3 <=> true) == 0) ?: (exists(s3) && typeMatch(s3, -65))) \n    then s4 \n    else null \n) ",
+         "19": "sum(\n    let [\n        l9.0 = \n            if (((s3 <=> true) == 0) ?: (exists(s3) && typeMatch(s3, -65))) \n            then s4 \n            else null \n    ] \n    in \n        if ((typeMatch(l9.0, 1088) ?: true) || !(isNumber(l9.0))) \n        then 0ll \n        else 1ll \n) ",
+         "20": "aggDoubleDoubleSum(\n    if (((s5 <=> false) == 0) ?: (exists(s5) && typeMatch(s5, -65))) \n    then 1 \n    else 0 \n) ",
+         "initExprs": {
+          "16": null,
+          "17": null,
+          "18": null,
+          "19": null,
+          "20": null
+         }
+        },
+        "mergingExprs": {
+         "11": "sum(s11) ",
+         "12": "aggMergeDoubleDoubleSums(s12) ",
+         "13": "aggMergeDoubleDoubleSums(s13) ",
+         "14": "sum(s14) ",
+         "15": "aggMergeDoubleDoubleSums(s15) "
+        },
+        "usedDisk": false,
+        "spills": 0,
+        "spilledBytes": 0,
+        "spilledRecords": 0,
+        "spilledDataStorageSize": 0,
+        "inputStage": {
+         "stage": "project",
+         "planNodeId": 3,
+         "nReturned": 35282,
+         "executionTimeMillisEstimate": 37,
+         "opens": 1,
+         "closes": 1,
+         "saveState": 4,
+         "restoreState": 4,
+         "isEOF": 1,
+         "projections": {
+          "9": "traverseP(s6, lambda(l3.0) { getField(move(l3.0), \"ano\") }, 1) ",
+          "10": "traverseP(s1, lambda(l4.0) { getField(move(l4.0), \"rede\") }, 1) "
+         },
+         "inputStage": {
+          "stage": "scan",
+          "planNodeId": 1,
+          "nReturned": 35282,
+          "executionTimeMillisEstimate": 27,
+          "opens": 1,
+          "closes": 1,
+          "saveState": 4,
+          "restoreState": 4,
+          "isEOF": 1,
+          "numReads": 35282,
+          "recordSlot": 7,
+          "recordIdSlot": 8,
+          "scanFieldNames": [
+           "ies",
+           "modalidade_enade",
+           "nota_valida",
+           "nt_ger",
+           "presente",
+           "tempo"
+          ],
+          "scanFieldSlots": [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "nReturned": 20,
+   "executionTimeMillisEstimate": 58
+  },
+  {
+   "$project": {
+    "n_inscritos": true,
+    "n_notas_validas": true,
+    "nt_ger_media": true,
+    "ano": "$_id.ano",
+    "ds_rede": "$_id.ds_rede",
+    "ds_modalidade_enade": "$_id.ds_modalidade_enade",
+    "pct_ausentes": {
+     "$cond": [
+      {
+       "$and": [
+        {
+         "$ne": [
+          "$ausentes",
+          {
+           "$const": null
+          }
+         ]
+        },
+        {
+         "$ne": [
+          "$n_inscritos",
+          {
+           "$const": null
+          }
+         ]
+        },
+        {
+         "$ne": [
+          "$n_inscritos",
+          {
+           "$const": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "$multiply": [
+        {
+         "$const": 100.0
+        },
+        {
+         "$divide": [
+          "$ausentes",
+          "$n_inscritos"
+         ]
+        }
+       ]
+      },
+      {
+       "$const": null
+      }
+     ]
+    },
+    "_id": false
+   },
+   "nReturned": 20,
+   "executionTimeMillisEstimate": 58
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "ano": 1,
+     "ds_rede": 1,
+     "ds_modalidade_enade": 1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 14684,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 20,
+   "executionTimeMillisEstimate": 58
+  }
+ ],
+ "queryShapeHash": "728BE44E9494E7D851CEA10CA339BB090AF8C41F384231C3FDA33DEAFD564374",
+ "serverInfo": {
+  "host": "ac-acuulli-shard-00-02.nwxydja.mongodb.net",
+  "port": 27017,
+  "version": "8.0.39-patch-a3d00565977",
+  "gitVersion": "006f5e693ffeb7c76a8833334050a8ff648c2985"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 16793600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 33554432,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "enade_inscritos",
+  "pipeline": [
+   {
+    "$group": {
+     "_id": {
+      "ano": "$tempo.ano",
+      "ds_rede": "$ies.rede",
+      "ds_modalidade_enade": "$modalidade_enade"
+     },
+     "n_inscritos": {
+      "$sum": 1
+     },
+     "n_notas_validas": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$nota_valida",
+          true
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "nt_ger_media": {
+      "$avg": {
+       "$cond": [
+        {
+         "$eq": [
+          "$nota_valida",
+          true
+         ]
+        },
+        "$nt_ger",
+        null
+       ]
+      }
+     },
+     "ausentes": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$presente",
+          false
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "$project": {
+     "_id": 0,
+     "ano": "$_id.ano",
+     "ds_rede": "$_id.ds_rede",
+     "ds_modalidade_enade": "$_id.ds_modalidade_enade",
+     "n_inscritos": 1,
+     "n_notas_validas": 1,
+     "nt_ger_media": 1,
+     "pct_ausentes": {
+      "$cond": [
+       {
+        "$and": [
+         {
+          "$ne": [
+           "$ausentes",
+           null
+          ]
+         },
+         {
+          "$ne": [
+           "$n_inscritos",
+           null
+          ]
+         },
+         {
+          "$ne": [
+           "$n_inscritos",
+           0
+          ]
+         }
+        ]
+       },
+       {
+        "$multiply": [
+         100.0,
+         {
+          "$divide": [
+           "$ausentes",
+           "$n_inscritos"
+          ]
+         }
+        ]
+       },
+       null
+      ]
+     }
+    }
+   },
+   {
+    "$sort": {
+     "ano": 1,
+     "ds_rede": 1,
+     "ds_modalidade_enade": 1
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "dw_censo_superior"
+ },
+ "ok": 1.0,
+ "$clusterTime": {
+  "clusterTime": "Timestamp(1795905975, 10)",
+  "signature": {
+   "hash": "b'\\x17u\\xc7\\x8d\\xd4<`\\xb3\\xd3U\\xdc\\xc2\\xabT\\xce\\xddo[\\xa4\\xc7'",
+   "keyId": 7664306553448562690
+  }
+ },
+ "operationTime": "Timestamp(1795905975, 10)"
+}

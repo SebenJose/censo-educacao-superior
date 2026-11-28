@@ -1,0 +1,36 @@
+servico,objeto,tipo,bytes_total,bytes_tabela,bytes_indices,linhas_estimadas,bytes_armazenamento
+supabase,fato_indicadores,tabela,138084352,69795840.0,68247552.0,1019793.0,
+supabase,dim_curso,tabela,40189952,34734080.0,5414912.0,182626.0,
+supabase,agg_enade_curso,tabela,9011200,8978432.0,0.0,45553.0,
+supabase,fato_enade,tabela,4169728,3866624.0,270336.0,35282.0,
+supabase,dim_local,tabela,1089536,720896.0,335872.0,5575.0,
+supabase,dim_ies,tabela,876544,720896.0,122880.0,4515.0,
+supabase,agg_painel,tabela,565248,425984.0,106496.0,1741.0,
+supabase,agg_uf_ano,tabela,163840,131072.0,0.0,432.0,
+supabase,mv_uf_ano,visão materializada,114688,65536.0,32768.0,432.0,
+supabase,ref_populacao_uf,tabela,98304,32768.0,32768.0,432.0,
+supabase,mv_perfil_ingressantes,visão materializada,81920,65536.0,0.0,815.0,
+supabase,dim_indicador,tabela,81920,16384.0,32768.0,76.0,
+supabase,agg_area_ano,tabela,73728,40960.0,0.0,336.0,
+supabase,agg_enade_resumo,tabela,57344,24576.0,0.0,115.0,
+supabase,dim_tempo,tabela,49152,8192.0,32768.0,16.0,
+supabase,agg_perfil_ingressantes,tabela,49152,16384.0,0.0,64.0,
+supabase,mv_ingresso_matricula_ano,visão materializada,24576,8192.0,0.0,64.0,
+supabase,agg_brasil_ano,tabela,16384,8192.0,0.0,64.0,
+supabase,(banco inteiro: pg_database_size),banco,207509171,,,,
+mongodb_atlas,agg_area_ano,coleção,57344,53364.0,24576.0,336.0,32768.0
+mongodb_atlas,agg_brasil_ano,coleção,45056,13248.0,20480.0,64.0,24576.0
+mongodb_atlas,agg_enade_curso,coleção,3878912,19949107.0,679936.0,45553.0,3198976.0
+mongodb_atlas,agg_enade_resumo,coleção,49152,36850.0,20480.0,115.0,28672.0
+mongodb_atlas,agg_painel,coleção,299008,497548.0,131072.0,1741.0,167936.0
+mongodb_atlas,agg_perfil_ingressantes,coleção,49152,24680.0,20480.0,64.0,28672.0
+mongodb_atlas,agg_uf_ano,coleção,131072,177465.0,49152.0,432.0,81920.0
+mongodb_atlas,dim_curso,coleção,20152320,87249743.0,6684672.0,182626.0,13467648.0
+mongodb_atlas,dim_ies,coleção,393216,1234721.0,192512.0,4515.0,200704.0
+mongodb_atlas,dim_indicador,coleção,45056,17165.0,20480.0,76.0,24576.0
+mongodb_atlas,dim_local,coleção,487424,1198747.0,229376.0,5575.0,258048.0
+mongodb_atlas,dim_tempo,coleção,40960,2368.0,20480.0,16.0,20480.0
+mongodb_atlas,enade_inscritos,coleção,2965504,13023322.0,1122304.0,35282.0,1843200.0
+mongodb_atlas,fatos_cursos,coleção,17035264,50760274.0,3166208.0,52674.0,13869056.0
+mongodb_atlas,populacao_uf,coleção,106496,63849.0,73728.0,432.0,32768.0
+mongodb_atlas,(banco inteiro: dbStats dataSize + indexSize),banco,186758387,174302451.0,12455936.0,,33280000.0

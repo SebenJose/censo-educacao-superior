@@ -1,0 +1,21 @@
+16:34:17 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Q01 [completo] 32 linhas em 4.13s — Ingressantes e matrículas por ano e modalidade (P1)
+Q01 [recorte] 32 linhas em 0.88s — Ingressantes e matrículas por ano e modalidade (P1)
+Q02 [completo] 432 linhas em 2.22s — Matrículas por 100 mil habitantes e posição de cada UF no ano (P2)
+Q02 [recorte] 432 linhas em 0.91s — Matrículas por 100 mil habitantes e posição de cada UF no ano (P2)
+Q03 [completo] 16 linhas em 1.97s — Desigualdade regional da taxa de matrículas por ano: razão máx./mín. e coeficiente de variação (P2)
+Q03 [recorte] 16 linhas em 0.82s — Desigualdade regional da taxa de matrículas por ano: razão máx./mín. e coeficiente de variação (P2)
+Q04 [completo] 16 linhas em 1.60s — Peso da rede privada e dos programas FIES e PROUNI no ingresso (P3)
+Q04 [recorte] 16 linhas em 0.56s — Peso da rede privada e dos programas FIES e PROUNI no ingresso (P3)
+Q05 [completo] 32 linhas em 2.50s — Perfil do ingressante por ano e modalidade: % feminino, % PPI e % com 25 anos ou mais (P4)
+Q05 [recorte] 32 linhas em 0.74s — Perfil do ingressante por ano e modalidade: % feminino, % PPI e % com 25 anos ou mais (P4)
+Q06 [completo] 28 linhas em 0.77s — Desempenho no ENADE por rede e modalidade: nota média e ausência (P5)
+Q06 [recorte] 20 linhas em 0.41s — Desempenho no ENADE por rede e modalidade: nota média e ausência (P5)
+Q07 [completo] 10 linhas em 3.02s — As 10 áreas específicas (CINE) que mais ganharam matrículas entre o primeiro e o último ano
+Q07 [recorte] 10 linhas em 0.96s — As 10 áreas específicas (CINE) que mais ganharam matrículas entre o primeiro e o último ano
+Q08 [completo] 64 linhas em 2.38s — Taxa de desvinculação (evasão) por ano, rede e modalidade
+Q08 [recorte] 64 linhas em 0.65s — Taxa de desvinculação (evasão) por ano, rede e modalidade
+Q09 [completo] 176 linhas em 2.04s — Participação feminina nas matrículas por área geral (CINE) e ano
+Q09 [recorte] 175 linhas em 0.51s — Participação feminina nas matrículas por área geral (CINE) e ano
+Q10 [completo] 81 linhas em 1.51s — Interiorização: % das matrículas fora das capitais, por região e ano
+Q10 [recorte] 81 linhas em 0.38s — Interiorização: % das matrículas fora das capitais, por região e ano

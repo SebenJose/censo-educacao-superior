@@ -1,0 +1,23 @@
+consulta       comparacao  linhas_a  linhas_b  linhas_so_em_um_lado  valores_divergentes colunas_divergentes   ok
+     Q01 spark × supabase        32        32                     0                    0                     True
+     Q01  spark × mongodb        32        32                     0                    0                     True
+     Q02 spark × supabase       432       432                     0                    0                     True
+     Q02  spark × mongodb       432       432                     0                    0                     True
+     Q03 spark × supabase        16        16                     0                    0                     True
+     Q03  spark × mongodb        16        16                     0                    0                     True
+     Q04 spark × supabase        16        16                     0                    0                     True
+     Q04  spark × mongodb        16        16                     0                    0                     True
+     Q05 spark × supabase        32        32                     0                    0                     True
+     Q05  spark × mongodb        32        32                     0                    0                     True
+     Q06 spark × supabase        20        20                     0                    0                     True
+     Q06  spark × mongodb        20        20                     0                    0                     True
+     Q07 spark × supabase        10        10                     0                    0                     True
+     Q07  spark × mongodb        10        10                     0                    0                     True
+     Q08 spark × supabase        64        64                     0                    0                     True
+     Q08  spark × mongodb        64        64                     0                    0                     True
+     Q09 spark × supabase       175       175                     0                    0                     True
+     Q09  spark × mongodb       175       175                     0                    0                     True
+     Q10 spark × supabase        81        81                     0                    0                     True
+     Q10  spark × mongodb        81        81                     0                    0                     True
+
+20/20 comparações idênticas

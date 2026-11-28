@@ -1,0 +1,446 @@
+{
+ "explainVersion": "2",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "dw_censo_superior.fatos_cursos",
+     "parsedQuery": {
+      "$and": [
+       {
+        "ind.qt_mat": {
+         "$exists": true
+        }
+       },
+       {
+        "local.co_uf": {
+         "$not": {
+          "$eq": null
+         }
+        }
+       }
+      ]
+     },
+     "indexFilterSet": false,
+     "queryHash": "EF5D744E",
+     "planCacheShapeHash": "EF5D744E",
+     "planCacheKey": "52DBCB59",
+     "optimizationTimeMillis": 0,
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "queryPlan": {
+       "stage": "GROUP",
+       "planNodeId": 3,
+       "inputStage": {
+        "stage": "COLLSCAN",
+        "planNodeId": 1,
+        "filter": {
+         "$and": [
+          {
+           "ind.qt_mat": {
+            "$exists": true
+           }
+          },
+          {
+           "local.co_uf": {
+            "$not": {
+             "$eq": null
+            }
+           }
+          }
+         ]
+        },
+        "direction": "forward"
+       }
+      },
+      "slotBasedPlan": {
+       "slots": "$$RESULT=s15 env: {  }",
+       "stages": "[3] project [s15 = newObj(\"_id\", s13, \"qt_mat\", s14)] \n[3] project [s13 = newObj(\"ano\", s10, \"co_uf\", s7, \"sg_uf\", s9, \"chave_pop\", s1), s14 = doubleDoubleSumFinalize(s12)] \n[3] group [s10, s7, s9, s1] [s12 = aggDoubleDoubleSum(s8)] spillSlots[s11] mergingExprs[aggMergeDoubleDoubleSums(s11)] \n[3] project [s7 = traverseP(s3, lambda(l13.0) { getField(move(l13.0), \"co_uf\") }, 1), s8 = traverseP(s2, lambda(l14.0) { getField(move(l14.0), \"qt_mat\") }, 1), s9 = traverseP(s3, lambda(l15.0) { getField(move(l15.0), \"sg_uf\") }, 1), s10 = traverseP(s4, lambda(l16.0) { getField(move(l16.0), \"ano\") }, 1)] \n[1] filter {(traverseF(s2, lambda(l6.0) { exists(getField(move(l6.0), \"qt_mat\")) }, false) && !(\n    if (typeMatch(s3, 24) ?: false) \n    then traverseF(s3, lambda(l7.0) { \n        if (isObject(l7.0) ?: false) \n        then traverseF(getField(move(l7.0), \"co_uf\"), lambda(l8.0) { ((\n            if (typeMatch(l8.0, 1024) ?: true) \n            then null \n            else move(l8.0) \n        == null) ?: false) }, false) \n        else false \n    }, false) \n    else !((isArray(s5) ?: false)) \n))} \n[1] scan s5 s6 none none none none none none lowPriority [s1 = chave_pop, s2 = ind, s3 = local, s4 = tempo] @\"ecbc4542-951a-41a6-a75b-3aa88f32f228\" true false "
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 433,
+     "executionTimeMillis": 132,
+     "totalKeysExamined": 0,
+     "totalDocsExamined": 52674,
+     "executionStages": {
+      "stage": "project",
+      "planNodeId": 3,
+      "nReturned": 433,
+      "executionTimeMillisEstimate": 91,
+      "opens": 1,
+      "closes": 1,
+      "saveState": 11,
+      "restoreState": 11,
+      "isEOF": 1,
+      "projections": {
+       "15": "newObj(\"_id\", s13, \"qt_mat\", s14) "
+      },
+      "inputStage": {
+       "stage": "project",
+       "planNodeId": 3,
+       "nReturned": 433,
+       "executionTimeMillisEstimate": 91,
+       "opens": 1,
+       "closes": 1,
+       "saveState": 11,
+       "restoreState": 11,
+       "isEOF": 1,
+       "projections": {
+        "13": "newObj(\"ano\", s10, \"co_uf\", s7, \"sg_uf\", s9, \"chave_pop\", s1) ",
+        "14": "doubleDoubleSumFinalize(s12) "
+       },
+       "inputStage": {
+        "stage": "group",
+        "planNodeId": 3,
+        "nReturned": 433,
+        "executionTimeMillisEstimate": 91,
+        "opens": 1,
+        "closes": 1,
+        "saveState": 11,
+        "restoreState": 11,
+        "isEOF": 1,
+        "groupBySlots": [
+         10,
+         7,
+         9,
+         1
+        ],
+        "expressions": {
+         "12": "aggDoubleDoubleSum(s8) ",
+         "initExprs": {
+          "12": null
+         }
+        },
+        "mergingExprs": {
+         "11": "aggMergeDoubleDoubleSums(s11) "
+        },
+        "usedDisk": false,
+        "spills": 0,
+        "spilledBytes": 0,
+        "spilledRecords": 0,
+        "spilledDataStorageSize": 0,
+        "inputStage": {
+         "stage": "project",
+         "planNodeId": 3,
+         "nReturned": 44105,
+         "executionTimeMillisEstimate": 87,
+         "opens": 1,
+         "closes": 1,
+         "saveState": 11,
+         "restoreState": 11,
+         "isEOF": 1,
+         "projections": {
+          "7": "traverseP(s3, lambda(l13.0) { getField(move(l13.0), \"co_uf\") }, 1) ",
+          "8": "traverseP(s2, lambda(l14.0) { getField(move(l14.0), \"qt_mat\") }, 1) ",
+          "9": "traverseP(s3, lambda(l15.0) { getField(move(l15.0), \"sg_uf\") }, 1) ",
+          "10": "traverseP(s4, lambda(l16.0) { getField(move(l16.0), \"ano\") }, 1) "
+         },
+         "inputStage": {
+          "stage": "filter",
+          "planNodeId": 1,
+          "nReturned": 44105,
+          "executionTimeMillisEstimate": 70,
+          "opens": 1,
+          "closes": 1,
+          "saveState": 11,
+          "restoreState": 11,
+          "isEOF": 1,
+          "numTested": 52674,
+          "filter": "(traverseF(s2, lambda(l6.0) { exists(getField(move(l6.0), \"qt_mat\")) }, false) && !(\n    if (typeMatch(s3, 24) ?: false) \n    then traverseF(s3, lambda(l7.0) { \n        if (isObject(l7.0) ?: false) \n        then traverseF(getField(move(l7.0), \"co_uf\"), lambda(l8.0) { ((\n            if (typeMatch(l8.0, 1024) ?: true) \n            then null \n            else move(l8.0) \n        == null) ?: false) }, false) \n        else false \n    }, false) \n    else !((isArray(s5) ?: false)) \n)) ",
+          "inputStage": {
+           "stage": "scan",
+           "planNodeId": 1,
+           "nReturned": 52674,
+           "executionTimeMillisEstimate": 46,
+           "opens": 1,
+           "closes": 1,
+           "saveState": 11,
+           "restoreState": 11,
+           "isEOF": 1,
+           "numReads": 52674,
+           "recordSlot": 5,
+           "recordIdSlot": 6,
+           "scanFieldNames": [
+            "chave_pop",
+            "ind",
+            "local",
+            "tempo"
+           ],
+           "scanFieldSlots": [
+            1,
+            2,
+            3,
+            4
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "nReturned": 433,
+   "executionTimeMillisEstimate": 92
+  },
+  {
+   "$lookup": {
+    "from": "populacao_uf",
+    "as": "pop",
+    "localField": "_id.chave_pop",
+    "foreignField": "chave",
+    "unwinding": {
+     "preserveNullAndEmptyArrays": false
+    }
+   },
+   "totalDocsExamined": 433,
+   "totalKeysExamined": 433,
+   "collectionScans": 0,
+   "indexesUsed": [
+    "chave_1"
+   ],
+   "nReturned": 432,
+   "executionTimeMillisEstimate": 130
+  },
+  {
+   "$project": {
+    "qt_mat": true,
+    "ano": "$_id.ano",
+    "sg_uf": "$_id.sg_uf",
+    "populacao": "$pop.populacao",
+    "tx": {
+     "$multiply": [
+      {
+       "$const": 100000.0
+      },
+      {
+       "$divide": [
+        "$qt_mat",
+        "$pop.populacao"
+       ]
+      }
+     ]
+    },
+    "_id": false
+   },
+   "nReturned": 432,
+   "executionTimeMillisEstimate": 130
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "ano": 1,
+     "tx": -1,
+     "sg_uf": 1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 188784,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 432,
+   "executionTimeMillisEstimate": 130
+  },
+  {
+   "$group": {
+    "_id": "$ano",
+    "ufs": {
+     "$push": "$$ROOT"
+    }
+   },
+   "maxAccumulatorMemoryUsageBytes": {
+    "ufs": 155376
+   },
+   "totalOutputDataSizeBytes": 158784,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "numBytesSpilledEstimate": 0,
+   "spilledRecords": 0,
+   "nReturned": 16,
+   "executionTimeMillisEstimate": 130
+  },
+  {
+   "$unwind": {
+    "path": "$ufs",
+    "includeArrayIndex": "i"
+   },
+   "nReturned": 432,
+   "executionTimeMillisEstimate": 130
+  },
+  {
+   "$project": {
+    "ano": "$ufs.ano",
+    "sg_uf": "$ufs.sg_uf",
+    "qt_mat": "$ufs.qt_mat",
+    "populacao": "$ufs.populacao",
+    "tx_mat_100mil": "$ufs.tx",
+    "posicao": {
+     "$add": [
+      "$i",
+      {
+       "$const": 1
+      }
+     ]
+    },
+    "_id": false
+   },
+   "nReturned": 432,
+   "executionTimeMillisEstimate": 130
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "ano": 1,
+     "posicao": 1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 195696,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 432,
+   "executionTimeMillisEstimate": 130
+  }
+ ],
+ "queryShapeHash": "D0529AD14773F8A04937B0A271DA8BD19EB6F3326F6C32458BEE21F1D13C13E8",
+ "serverInfo": {
+  "host": "ac-acuulli-shard-00-02.nwxydja.mongodb.net",
+  "port": 27017,
+  "version": "8.0.39-patch-a3d00565977",
+  "gitVersion": "006f5e693ffeb7c76a8833334050a8ff648c2985"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 16793600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 33554432,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "fatos_cursos",
+  "pipeline": [
+   {
+    "$match": {
+     "ind.qt_mat": {
+      "$exists": true
+     },
+     "local.co_uf": {
+      "$ne": null
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "ano": "$tempo.ano",
+      "co_uf": "$local.co_uf",
+      "sg_uf": "$local.sg_uf",
+      "chave_pop": "$chave_pop"
+     },
+     "qt_mat": {
+      "$sum": "$ind.qt_mat"
+     }
+    }
+   },
+   {
+    "$lookup": {
+     "from": "populacao_uf",
+     "localField": "_id.chave_pop",
+     "foreignField": "chave",
+     "as": "pop"
+    }
+   },
+   {
+    "$unwind": "$pop"
+   },
+   {
+    "$project": {
+     "_id": 0,
+     "ano": "$_id.ano",
+     "sg_uf": "$_id.sg_uf",
+     "qt_mat": 1,
+     "populacao": "$pop.populacao",
+     "tx": {
+      "$multiply": [
+       100000.0,
+       {
+        "$divide": [
+         "$qt_mat",
+         "$pop.populacao"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "$sort": {
+     "ano": 1,
+     "tx": -1,
+     "sg_uf": 1
+    }
+   },
+   {
+    "$group": {
+     "_id": "$ano",
+     "ufs": {
+      "$push": "$$ROOT"
+     }
+    }
+   },
+   {
+    "$unwind": {
+     "path": "$ufs",
+     "includeArrayIndex": "i"
+    }
+   },
+   {
+    "$project": {
+     "_id": 0,
+     "ano": "$ufs.ano",
+     "sg_uf": "$ufs.sg_uf",
+     "qt_mat": "$ufs.qt_mat",
+     "populacao": "$ufs.populacao",
+     "tx_mat_100mil": "$ufs.tx",
+     "posicao": {
+      "$add": [
+       "$i",
+       1
+      ]
+     }
+    }
+   },
+   {
+    "$sort": {
+     "ano": 1,
+     "posicao": 1
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "dw_censo_superior"
+ },
+ "ok": 1.0,
+ "$clusterTime": {
+  "clusterTime": "Timestamp(1795905975, 9)",
+  "signature": {
+   "hash": "b'\\x17u\\xc7\\x8d\\xd4<`\\xb3\\xd3U\\xdc\\xc2\\xabT\\xce\\xddo[\\xa4\\xc7'",
+   "keyId": 7664306553448562690
+  }
+ },
+ "operationTime": "Timestamp(1795905975, 9)"
+}

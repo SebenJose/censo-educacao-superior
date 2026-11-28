@@ -1,0 +1,14 @@
+Q01: 32 linhas em 479 ms
+Q02: 432 linhas em 201 ms
+Q03: 16 linhas em 416 ms
+Q04: 16 linhas em 197 ms
+Q05: 32 linhas em 358 ms
+Q06: 20 linhas em 263 ms
+Q07: 10 linhas em 98 ms
+Q08: 64 linhas em 184 ms
+Q09: 175 linhas em 201 ms
+Q10: 81 linhas em 160 ms
+explain Q01: 121 ms no servidor
+explain Q02: 307 ms no servidor
+explain Q06: 58 ms no servidor
+índice composto usado no filtro do painel: True (['tempo.ano_1_local.sg_uf_1'])

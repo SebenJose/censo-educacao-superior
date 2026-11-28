@@ -1,0 +1,57 @@
+Incremental Sort  (cost=8707.36..8713.87 rows=96 width=89) (actual time=36.812..37.079 rows=432 loops=1)
+  Sort Key: t.ano, (rank() OVER (?)), l.sg_uf
+  Presorted Key: t.ano
+  Full-sort Groups: 8  Sort Method: quicksort  Average Memory: 28kB  Peak Memory: 28kB
+  Buffers: shared hit=8635
+  ->  WindowAgg  (cost=8707.03..8711.11 rows=96 width=89) (actual time=36.765..36.969 rows=432 loops=1)
+        Buffers: shared hit=8635
+        ->  Sort  (cost=8707.03..8707.27 rows=96 width=49) (actual time=36.758..36.781 rows=432 loops=1)
+              Sort Key: t.ano, (((100000.0 * ((sum(f.quantidade)))::numeric) / (p.populacao)::numeric)) DESC
+              Sort Method: quicksort  Memory: 48kB
+              Buffers: shared hit=8635
+              ->  Hash Join  (cost=8477.48..8703.87 rows=96 width=49) (actual time=36.262..36.506 rows=432 loops=1)
+                    Hash Cond: ((l.co_uf = p.co_uf) AND (t.ano = p.ano))
+                    Buffers: shared hit=8635
+                    ->  HashAggregate  (cost=8462.68..8551.96 rows=8928 width=15) (actual time=36.167..36.258 rows=433 loops=1)
+                          Group Key: t.ano, l.co_uf, l.sg_uf
+                          Batches: 1  Memory Usage: 433kB
+                          Buffers: shared hit=8631
+                          ->  Hash Join  (cost=333.90..8328.57 rows=13411 width=11) (actual time=3.026..30.236 rows=44105 loops=1)
+                                Hash Cond: (f.sk_tempo = t.sk_tempo)
+                                Buffers: shared hit=8631
+                                ->  Hash Join  (cost=332.54..8282.68 rows=13411 width=11) (actual time=3.016..25.640 rows=44105 loops=1)
+                                      Hash Cond: (f.sk_local = l.sk_local)
+                                      Buffers: shared hit=8630
+                                      ->  Nested Loop  (cost=119.14..8034.03 rows=13418 width=10) (actual time=2.040..19.295 rows=44121 loops=1)
+                                            Buffers: shared hit=8542
+                                            ->  Index Scan using dim_indicador_codigo_key on dim_indicador i  (cost=0.14..2.36 rows=1 width=2) (actual time=0.010..0.014 rows=1 loops=1)
+                                                  Index Cond: (codigo = 'qt_mat'::text)
+                                                  Buffers: shared hit=2
+                                            ->  Bitmap Heap Scan on fato_indicadores f  (cost=119.00..7895.70 rows=13597 width=12) (actual time=2.027..15.668 rows=44121 loops=1)
+                                                  Recheck Cond: (sk_indicador = i.sk_indicador)
+                                                  Heap Blocks: exact=8499
+                                                  Buffers: shared hit=8540
+                                                  ->  Bitmap Index Scan on ix_fato_indicador_tempo  (cost=0.00..115.60 rows=13597 width=0) (actual time=1.136..1.136 rows=44121 loops=1)
+                                                        Index Cond: (sk_indicador = i.sk_indicador)
+                                                        Buffers: shared hit=41
+                                      ->  Hash  (cost=143.75..143.75 rows=5572 width=9) (actual time=0.967..0.968 rows=5572 loops=1)
+                                            Buckets: 8192  Batches: 1  Memory Usage: 304kB
+                                            Buffers: shared hit=88
+                                            ->  Seq Scan on dim_local l  (cost=0.00..143.75 rows=5572 width=9) (actual time=0.008..0.522 rows=5572 loops=1)
+                                                  Filter: (co_uf IS NOT NULL)
+                                                  Rows Removed by Filter: 3
+                                                  Buffers: shared hit=88
+                                ->  Hash  (cost=1.16..1.16 rows=16 width=4) (actual time=0.007..0.008 rows=16 loops=1)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                      Buffers: shared hit=1
+                                      ->  Seq Scan on dim_tempo t  (cost=0.00..1.16 rows=16 width=4) (actual time=0.004..0.005 rows=16 loops=1)
+                                            Buffers: shared hit=1
+                    ->  Hash  (cost=8.32..8.32 rows=432 width=8) (actual time=0.086..0.087 rows=432 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 25kB
+                          Buffers: shared hit=4
+                          ->  Seq Scan on ref_populacao_uf p  (cost=0.00..8.32 rows=432 width=8) (actual time=0.014..0.045 rows=432 loops=1)
+                                Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=25
+Planning Time: 0.560 ms
+Execution Time: 37.897 ms
