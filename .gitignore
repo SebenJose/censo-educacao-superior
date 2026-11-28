@@ -10,3 +10,15 @@ __pycache__/
 
 # material da disciplina
 Projeto - Descrição*.pdf
+
+# Parte 2
+data/datalake/
+data/servico/
+data/bench/
+.metastore/
+metastore_db/
+derby.log
+spark-warehouse/
+.env
+.streamlit/secrets.toml
+notebooks/exec_*.ipynb

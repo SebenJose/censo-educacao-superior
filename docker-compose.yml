@@ -1,0 +1,114 @@
+# Cluster Hadoop (HDFS + YARN) + Spark para a Parte 2.
+#
+#   docker compose build          # 1ª vez (~10 min: baixa Hadoop e instala PySpark)
+#   docker compose up -d          # sobe o cluster
+#   docker compose ps             # confere os serviços
+#   docker compose down           # desliga (os dados do HDFS ficam nos volumes)
+#   docker compose down -v        # desliga e APAGA o HDFS
+#
+# Interfaces web:
+#   Jupyter            http://localhost:8888  (token: censo)
+#   HDFS NameNode      http://localhost:9870
+#   YARN               http://localhost:8088
+#   Spark (job ativo)  http://localhost:4040
+#   Spark History      http://localhost:18080
+#
+# Recursos: 2 NodeManagers com 3,5 GB / 2 vCPUs cada (yarn-site.xml) + serviços ≈ 12 GB de RAM.
+
+x-base: &base
+  image: censo-bigdata:1.0
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  restart: unless-stopped
+  networks: [cluster]
+
+services:
+  namenode:
+    <<: *base
+    hostname: namenode
+    command: ["namenode"]
+    ports: ["9870:9870", "8020:8020"]
+    volumes: ["namenode:/data"]
+    environment:
+      HDFS_NAMENODE_OPTS: "-Xmx1g"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "8020"]
+      interval: 10s
+      retries: 30
+
+  datanode1:
+    <<: *base
+    hostname: datanode1
+    command: ["datanode"]
+    volumes: ["datanode1:/data"]
+    environment:
+      HDFS_DATANODE_OPTS: "-Xmx512m"
+    depends_on: [namenode]
+
+  datanode2:
+    <<: *base
+    hostname: datanode2
+    command: ["datanode"]
+    volumes: ["datanode2:/data"]
+    environment:
+      HDFS_DATANODE_OPTS: "-Xmx512m"
+    depends_on: [namenode]
+
+  resourcemanager:
+    <<: *base
+    hostname: resourcemanager
+    command: ["resourcemanager"]
+    ports: ["8088:8088"]
+    environment:
+      YARN_RESOURCEMANAGER_OPTS: "-Xmx768m"
+    depends_on: [namenode]
+
+  nodemanager1:
+    <<: *base
+    hostname: nodemanager1
+    command: ["nodemanager"]
+    volumes: ["./:/workspace"]
+    environment:
+      YARN_NODEMANAGER_OPTS: "-Xmx512m"
+    depends_on: [resourcemanager]
+
+  nodemanager2:
+    <<: *base
+    hostname: nodemanager2
+    command: ["nodemanager"]
+    volumes: ["./:/workspace"]
+    environment:
+      YARN_NODEMANAGER_OPTS: "-Xmx512m"
+    depends_on: [resourcemanager]
+
+  historyserver:
+    <<: *base
+    hostname: historyserver
+    command: ["historyserver"]
+    ports: ["18080:18080"]
+    depends_on: [namenode, datanode1, datanode2]
+
+  jupyter:
+    <<: *base
+    hostname: jupyter
+    command: ["jupyter"]
+    ports: ["8888:8888", "4040-4045:4040-4045"]
+    volumes: ["./:/workspace"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATALAKE: hdfs://namenode:8020/datalake
+      SPARK_MASTER: yarn
+      JUPYTER_TOKEN: censo
+    depends_on: [namenode, datanode1, datanode2, resourcemanager, nodemanager1, nodemanager2]
+
+volumes:
+  namenode:
+  datanode1:
+  datanode2:
+
+networks:
+  cluster:
+    name: censo-cluster

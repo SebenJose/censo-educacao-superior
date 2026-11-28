@@ -1,0 +1,89 @@
+erDiagram
+    dim_tempo ||--o{ fato_indicadores : "sk_tempo"
+    dim_local ||--o{ fato_indicadores : "sk_local"
+    dim_curso ||--o{ fato_indicadores : "sk_curso"
+    dim_ies ||--o{ fato_indicadores : "sk_ies"
+    dim_indicador ||--o{ fato_indicadores : "sk_indicador"
+    dim_tempo ||--o{ fato_enade : "sk_tempo"
+    dim_local ||--o{ fato_enade : "sk_local"
+    dim_curso ||--o{ fato_enade : "sk_curso"
+    dim_ies ||--o{ fato_enade : "sk_ies"
+    dim_tempo ||--o{ ref_populacao_uf : "ano"
+
+    fato_indicadores {
+        bigint id_oferta "dimensão degenerada (oferta × ano)"
+        smallint sk_tempo FK
+        int sk_local FK
+        int sk_curso FK
+        int sk_ies FK
+        smallint sk_indicador FK
+        int quantidade "medida (aditiva / semiaditiva)"
+    }
+    fato_enade {
+        smallint sk_tempo FK
+        int sk_local FK
+        int sk_curso FK
+        int sk_ies FK
+        string ds_modalidade_enade "degenerada"
+        boolean fl_presente
+        boolean fl_nota_valida
+        numeric nt_ger "medida não aditiva"
+        numeric nt_fg "medida não aditiva"
+        numeric nt_ce "medida não aditiva"
+    }
+    dim_tempo {
+        smallint sk_tempo PK
+        smallint ano
+        string quadrienio
+        boolean fl_pandemia
+        boolean fl_censo_demografico
+        boolean fl_ano_enade
+        date dt_inicio_ano
+    }
+    dim_local {
+        int sk_local PK
+        string tipo_local
+        int co_municipio
+        string no_municipio
+        boolean in_capital
+        smallint co_uf
+        string sg_uf
+        string no_uf
+        string no_regiao
+    }
+    dim_curso {
+        int sk_curso PK
+        int co_curso
+        string no_curso
+        string no_cine_area_geral
+        string no_cine_area_especifica
+        string no_cine_rotulo
+        string ds_grau_academico
+        string ds_modalidade_ensino
+        smallint ano_inicio "versão (SCD 2)"
+        smallint ano_fim
+    }
+    dim_ies {
+        int sk_ies PK
+        int co_ies
+        string ds_categoria_administrativa
+        string ds_rede
+        string ds_organizacao_academica
+        smallint ano_inicio "versão (SCD 2)"
+        smallint ano_fim
+    }
+    dim_indicador {
+        smallint sk_indicador PK
+        string codigo
+        string fluxo
+        string tipo_perfil
+        string categoria
+        string natureza "estoque | fluxo"
+        boolean fl_perfil_exaustivo
+    }
+    ref_populacao_uf {
+        smallint ano PK
+        smallint co_uf PK
+        int populacao
+        string origem
+    }

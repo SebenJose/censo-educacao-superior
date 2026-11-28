@@ -10,3 +10,11 @@ nbformat==5.11.1
 nbconvert==7.17.2
 ipykernel==7.4.0
 jupyter==1.1.1
+# Parte 2 (fora do cluster: testes locais, carga nos bancos, painel)
+pyspark==3.5.6
+psycopg[binary]==3.2.3
+pymongo[srv]==4.10.1
+plotly==5.24.1
+psutil==6.1.1
+python-dotenv==1.0.1
+streamlit==1.41.1
