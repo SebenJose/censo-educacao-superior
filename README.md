@@ -48,6 +48,7 @@ reports/
   dicionario_dados.csv / .md  dicionário de dados: variável, nome original, tipo, descrição, domínio, % nulos
   ficha_proposta.pdf          ficha da semana 1: tema, fontes, recorte, perguntas e estimativa de volume
   relatorio.pdf               relatório final da Etapa 1 (máx. 10 páginas, padrão UTFPR)
+  relatorio_partes_1_2.pdf    relatório integrado das Partes 1 e 2 (18 páginas, padrão UTFPR)
   figuras/                    PNGs das visualizações
 certs/       bundle de certificados para o download.inep.gov.br (ver abaixo)
 ```
@@ -98,7 +99,7 @@ Validação: as matrículas e os ingressantes da silver coincidem com os totais 
 **Pergunta central:** para esta base e estas consultas, quando vale a pena usar processamento distribuído, e qual
 modelo de armazenamento (relacional ou de documentos) serve melhor ao consumo analítico?
 
-**Painel publicado:** https://censo-educacao-superior.streamlit.app · **Slides:** `apresentacao/index.html`
+**Painel publicado:** https://censo-educacao-superior.streamlit.app · **Relatório:** `reports/relatorio_partes_1_2.pdf` · **Slides:** `apresentacao/index.html`
 (abra no navegador; setas avançam, N mostra as notas)
 
 ```

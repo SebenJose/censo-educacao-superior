@@ -6,8 +6,10 @@
 <title>Ensino superior no Brasil – Partes 1 e 2</title>
 <style>
   :root {
-    --fundo: #ffffff; --texto: #1d2733; --suave: #5b6b7c; --linha: #dfe5ec;
-    --azul: #0072B2; --laranja: #E69F00; --verde: #009E73; --rosa: #CC79A7; --cartao: #f4f7fa;
+    --fundo: #ffffff; --texto: #1d2733; --suave: #5b6b7c; --linha: #dfe5ec; --cartao: #f3f5f8;
+    --acento: #1f3a5f; --acento-suave: #8fa3bb;
+    --azul: var(--acento); --laranja: var(--acento); --verde: var(--acento); --rosa: var(--acento);
+    --p1: var(--acento); --p2: var(--acento);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #10161d; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -20,46 +22,63 @@
   .slide.ativo { display: flex; }
   .slide h1 { font-size: 2.35em; margin: 0 0 .35em; line-height: 1.12; }
   .slide h2 { font-size: 1.55em; margin: 0 0 .6em; line-height: 1.18; color: var(--texto); }
-  .slide h2 small { display: block; font-size: .55em; color: var(--suave); font-weight: 500; margin-top: .3em; }
   .slide p { margin: 0 0 .55em; }
   .slide ul { margin: 0 0 .5em; padding-left: 1.1em; }
   .slide li { margin-bottom: .32em; }
   .rotulo { font-size: .7em; letter-spacing: .08em; text-transform: uppercase; color: var(--azul); font-weight: 700; margin-bottom: .5em; }
-  .grade { display: grid; gap: 1.6em; flex: 1; min-height: 0; }
+  .rotulo .parte { display: inline-block; color: #fff; background: var(--p1); border-radius: 4px; padding: .05em .45em; margin-right: .5em; }
+  
+  .grade { display: grid; gap: 1.6em; flex: 1; min-height: 0; padding-bottom: 1.6em; }
   .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); }
   .g-texto-img { grid-template-columns: 0.9fr 1.25fr; align-items: center; }
-  .fig { display: flex; flex-direction: column; min-height: 0; height: 100%; justify-content: center; }
+  .fig { display: flex; flex-direction: column; min-height: 0; height: 100%; justify-content: center; margin: 0; }
   .fig img { max-width: 100%; max-height: 100%; object-fit: contain; border: 1px solid var(--linha); border-radius: 6px; background: #fff; }
   .fig figcaption { font-size: .55em; color: var(--suave); margin-top: .35em; }
   .numeros { display: grid; gap: .6em; align-content: center; }
   .num { background: var(--cartao); border-radius: 10px; padding: .45em .8em; border-left: 6px solid var(--azul); }
   .num b { display: block; font-size: 1.4em; line-height: 1.1; }
   .num span { display: block; font-size: .72em; line-height: 1.3; color: var(--suave); }
-  .grade { padding-bottom: 1.6em; }
   .num.l { border-color: var(--laranja); } .num.v { border-color: var(--verde); } .num.r { border-color: var(--rosa); }
-  table { border-collapse: collapse; font-size: .78em; width: 100%; }
-  th, td { border-bottom: 1px solid var(--linha); padding: .32em .5em; text-align: left; }
-  th { color: var(--suave); font-weight: 600; } td.n { text-align: right; font-variant-numeric: tabular-nums; }
-  tr.destaque td { font-weight: 700; }
+  table { border-collapse: separate; border-spacing: 0; font-size: .72em; width: 100%; border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; }
+  th, td { padding: .36em .7em; text-align: left; vertical-align: middle; }
+  th { background: var(--acento); color: #fff; font-weight: 600; white-space: nowrap; }
+  td { border-bottom: 1px solid var(--linha); }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(odd) td { background: #f7f9fb; }
+  td:first-child { font-weight: 600; }
+  .nw { white-space: nowrap; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.destaque td { font-weight: 700; background: #e3e9f1; color: var(--acento); }
   .fluxo { display: flex; align-items: stretch; gap: .5em; margin: .4em 0 1em; }
   .etapa { flex: 1; background: var(--cartao); border-radius: 10px; padding: .55em .6em; border-top: 6px solid var(--azul); font-size: .78em; }
   .etapa b { display: block; font-size: 1.12em; margin-bottom: .2em; }
-  .etapa.bronze { border-color: #b07a3c; } .etapa.silver { border-color: #8d99a6; } .etapa.gold { border-color: #d4a017; }
-  .etapa.serv { border-color: var(--verde); } .etapa.app { border-color: var(--rosa); }
+
   .seta { align-self: center; color: var(--suave); font-size: 1.3em; }
-  .capa { justify-content: center; background: linear-gradient(135deg, #0b3d63 0%, #0072B2 100%); color: #fff; }
-  .capa h1 { color: #fff; font-size: 2.7em; } .capa p { color: #dbe9f5; }
-  .capa .rotulo { color: #ffd166; }
+  .partes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; flex: 1; min-height: 0; padding-bottom: 1.6em; }
+  .bloco { background: var(--cartao); border-radius: 12px; padding: .8em 1em; border-top: 7px solid var(--p1); font-size: .86em; }
+  .bloco.p2b { border-color: var(--p2); }
+  .bloco h3 { margin: 0 0 .4em; font-size: 1.12em; }
+  .bloco .pergunta { font-style: italic; color: var(--suave); margin-bottom: .5em; }
+  .capa { justify-content: center; background: var(--acento); color: #fff; }
+  .capa h1 { color: #fff; font-size: 2.7em; } .capa p { color: #d9e1ea; }
+  .capa .rotulo { color: #b8c6d6; }
+  .divisoria { justify-content: center; color: #fff; }
+  .divisoria { background: var(--acento); }
+  .divisoria h1 { color: #fff; } .slide.divisoria .rotulo { color: #b8c6d6; } .divisoria p { color: #d9e1ea; font-size: 1.05em; } .divisoria .rotulo { color: #b8c6d6; }
   .rodape { position: absolute; left: 5.2%; right: 5.2%; bottom: 2.2%; display: flex; justify-content: space-between; font-size: .5em; color: var(--suave); }
-  .capa .rodape { color: #b9d3ea; }
+  .capa .rodape, .divisoria .rodape { color: #b8c6d6; }
+  .progresso { position: absolute; left: 0; bottom: 0; height: .25em; background: var(--acento-suave); }
   .notas { display: none; }
   body.mostrar-notas .slide.ativo .notas {
     display: block; position: absolute; left: 0; right: 0; bottom: 0; background: rgba(16,22,29,.93); color: #f1f5f9;
     font-size: .62em; padding: .8em 5.2%; max-height: 38%; overflow: auto;
   }
+  .notas .tempo { color: #b8c6d6; font-weight: 700; margin-right: .4em; }
+  .relogio { display: none; position: fixed; left: 12px; bottom: 10px; color: #d9e1ea; font: 600 14px monospace; background: rgba(16,22,29,.85); padding: 3px 8px; border-radius: 4px; }
+  body.mostrar-notas .relogio { display: block; }
   .ajuda { position: fixed; right: 12px; bottom: 10px; color: #8aa0b5; font: 12px sans-serif; }
   @media print {
-    html, body { background: #fff; } .deck { height: auto; overflow: visible; } .ajuda { display: none; }
+    html, body { background: #fff; } .deck { height: auto; overflow: visible; } .ajuda, .relogio { display: none !important; }
     .slide { display: flex !important; position: relative; width: 100%; height: auto; aspect-ratio: 16/9; page-break-after: always; font-size: 14pt; }
   }
 </style>
@@ -67,86 +86,179 @@
 <body>
 <div class="deck" id="deck">
 
-<!-- 1 -->
+<!-- 1 · capa -->
 <section class="slide capa">
   <div class="rotulo">CC6IBDDA · Introdução a Big Data e Data Analytics · Projeto Partes 1 e 2</div>
   <h1>Ensino superior no Brasil, 2009–2024: do CSV ao data warehouse em nuvem</h1>
   <p>Censo da Educação Superior e ENADE (INEP), com população e malha do IBGE</p>
   <p style="margin-top:1.2em">José Carlos Seben de Souza Leite · UTFPR Câmpus Santa Helena</p>
-  <div class="rodape"><span>github.com/SebenJose/censo-educacao-superior</span><span>1</span></div>
-  <div class="notas">Abertura (30 s): tema, fontes e o que foi feito nas duas partes. A Parte 2 leva a mesma base para HDFS, Spark, data warehouse e dois bancos em nuvem.</div>
+  <div class="rodape"><span></span><span>1</span></div>
+  <div class="notas"><span class="tempo">0:20</span>Tema, fontes e o roteiro: a Parte 1 analisa a base, a Parte 2 leva a mesma base para um ambiente de Big Data e mede o que vale a pena.</div>
 </section>
 
-<!-- 2 -->
+<!-- 2 · roteiro -->
 <section class="slide">
-  <div class="rotulo">Problema e base</div>
-  <h2>Quando vale a pena processar de forma distribuída, e qual banco serve melhor ao consumo analítico?</h2>
-  <div class="grade g2">
-    <div>
-      <p><b>Perguntas da Parte 1</b></p>
+  <div class="rotulo">Roteiro</div>
+  <h2>Uma base pública, duas perguntas: o que os dados dizem e como processá-los</h2>
+  <div class="partes">
+    <div class="bloco">
+      <h3>Parte 1 · Análise de dados</h3>
+      <div class="pergunta">Como a graduação brasileira mudou entre 2009 e 2024?</div>
       <ul>
-        <li>P1. De onde veio o crescimento das matrículas?</li>
-        <li>P2. Como o acesso varia entre UFs?</li>
-        <li>P3. Qual o peso da rede privada, do FIES e do PROUNI?</li>
-        <li>P4. O perfil do ingressante mudou?</li>
-        <li>P5. O ENADE difere por rede, modalidade e área?</li>
+        <li>Coleta de 13,6 mi linhas (INEP + IBGE), CSV → Parquet</li>
+        <li>EDA e 35 decisões de limpeza registradas</li>
+        <li>5 perguntas: EAD, desigualdade entre UFs, rede privada e FIES/PROUNI, perfil, ENADE</li>
+        <li>DuckDB + pandas numa máquina</li>
       </ul>
     </div>
-    <div class="numeros">
-      <div class="num"><b>75,3 milhões</b><span>linhas na base da Parte 2 (mínimo exigido: 50 milhões)</span></div>
-      <div class="num l"><b>3,09 GB</b><span>de arquivos originais na Bronze, 57 arquivos, 16 anos</span></div>
-      <div class="num v"><b>4 fontes</b><span>Censo (cursos e IES), ENADE, população e malha do IBGE</span></div>
+    <div class="bloco p2b">
+      <h3>Parte 2 · Big Data e data warehouse</h3>
+      <div class="pergunta">Quando vale a pena processar de forma distribuída, e qual banco serve melhor ao consumo analítico?</div>
+      <ul>
+        <li>75,3 mi linhas em HDFS + Spark, arquitetura medalhão</li>
+        <li>Esquema estrela na Gold (catálogo <code>dw</code>)</li>
+        <li>Supabase × MongoDB Atlas e painel Streamlit</li>
+        <li>12 experimentos de desempenho</li>
+      </ul>
     </div>
   </div>
-  <div class="rodape"><span>Fonte: INEP e IBGE; elaboração própria</span><span>2</span></div>
-  <div class="notas">A base passou de 6,3 milhões de linhas analisadas na Parte 1 para 75,3 milhões porque a tabela de cursos foi levada ao formato longo (uma linha por oferta, ano e indicador), que é também a granularidade da tabela fato.</div>
+  <div class="rodape"><span></span><span>2</span></div>
+  <div class="notas"><span class="tempo">0:40 · total 1:00</span>A Parte 2 não refaz a análise: ela reaproveita as mesmas regras de limpeza e confere que chega aos mesmos números. A pergunta passa a ser de engenharia.</div>
 </section>
 
-<!-- 3 -->
+<!-- 3 · divisória Parte 1 -->
+<section class="slide divisoria d1">
+  <div class="rotulo">Parte 1</div>
+  <h1>Coleta, limpeza e análise</h1>
+  <p>Censo da Educação Superior 2009–2024 · ENADE 2017–2023 · IBGE</p>
+  <div class="rodape"><span></span><span>3</span></div>
+  <div class="notas"><span class="tempo">0:05</span>Passar rápido.</div>
+</section>
+
+<!-- 4 · coleta -->
 <section class="slide">
-  <div class="rotulo">Parte 1 · limpeza</div>
+  <div class="rotulo"><span class="parte">Parte 1</span>Coleta e volume</div>
+  <h2>13,6 milhões de linhas coletadas, e o Parquet ocupa 92% menos que o CSV</h2>
+  <div class="grade" style="grid-template-columns: 1.45fr 1fr; align-items: center;">
+    <table>
+      <tr><th>Tabela</th><th>Anos</th><th class="n">Linhas</th><th class="n">CSV</th><th class="n">Parquet</th></tr>
+      <tr><td>Censo – cursos</td><td class="nw">2009–2024</td><td class="n">3.851.933</td><td class="n">2.309 MB</td><td class="n">158 MB</td></tr>
+      <tr><td>Censo – IES</td><td class="nw">2009–2024</td><td class="n">39.363</td><td class="n">15 MB</td><td class="n">5 MB</td></tr>
+      <tr><td>ENADE – desempenho</td><td class="nw">2017–2023</td><td class="n">2.415.570</td><td class="n">618 MB</td><td class="n">79 MB</td></tr>
+      <tr><td>ENADE – perfil por curso</td><td class="nw">2017–2023</td><td class="n">7.246.710</td><td class="n">184 MB</td><td class="n">10 MB</td></tr>
+      <tr><td>IBGE – população e municípios</td><td class="nw">API</td><td class="n">6.219</td><td class="n">–</td><td class="n">–</td></tr>
+      <tr class="destaque"><td>Total</td><td></td><td class="n">13.559.795</td><td class="n">3.126 MB</td><td class="n">252 MB</td></tr>
+    </table>
+    <div>
+      <p style="font-size:.85em"><b>Dificuldades da fonte</b></p>
+      <ul style="font-size:.8em">
+        <li><b>TLS incompleto</b> no INEP: bundle com o intermediário oficial, sem desligar a verificação.</li>
+        <li><b>Layout muda</b>: 200 → 223 colunas no Censo; união pelo nome.</li>
+        <li><b>LGPD no ENADE</b>: sexo e idade só agregados por curso.</li>
+        <li><b>Memória</b>: limpeza chegou a 10 GB; DuckDB limitado a 4 GB.</li>
+      </ul>
+      <p style="font-size:.78em;color:var(--suave)">Ler 3 colunas do Censo 2024: 0,75 s no CSV, 0,016 s no Parquet (47×).</p>
+    </div>
+  </div>
+  <div class="rodape"><span></span><span>4</span></div>
+  <div class="notas"><span class="tempo">0:50 · total 1:55</span>Download com repetição e verificação por MD5, metadados de cada arquivo. As duas tabelas analisadas somam 6,27 mi linhas (cursos e inscritos do ENADE). O ganho do Parquet aparece ao ler poucas colunas; esse resultado volta na Parte 2 (E4).</div>
+</section>
+
+<!-- 5 · limpeza -->
+<section class="slide">
+  <div class="rotulo"><span class="parte">Parte 1</span>Limpeza</div>
   <h2>35 decisões de limpeza registradas, e duas mudam as séries de forma visível</h2>
   <div class="grade g-texto-img">
     <div>
-      <ul>
+      <ul style="font-size:.88em">
         <li><b>EAD contado duas vezes</b> no nível "somente Brasil": 64.381 linhas fora das somas.</li>
-        <li><b>Categoria de 2009</b>: cada IES herda a de 2010; sem isso, a rede privada "com fins lucrativos" tinha uma queda falsa.</li>
-        <li><b>Rede vazia em 2013</b>, derivada da categoria administrativa.</li>
-        <li><b>ENADE</b>: 413.788 inscritos sem nota válida, marcados e fora das médias.</li>
+        <li><b>Categoria de 2009</b>: cada IES herda a de 2010; evita uma queda falsa na privada com fins lucrativos.</li>
+        <li><b>Escola de origem</b>: % só sobre origem informada; evita salto falso de 0% para 71%.</li>
+        <li><b>ENADE</b>: 413.788 inscritos sem nota válida, fora das médias.</li>
       </ul>
-      <p style="font-size:.8em;color:var(--suave)">Totais de 2019, 2022 e 2023 conferidos com os números oficiais do INEP.</p>
+      <p style="font-size:.75em;color:var(--suave)">Totais de 2019, 2022 e 2023 batem com os números oficiais do INEP.</p>
     </div>
     <figure class="fig"><img src="../reports/figuras/v10_antes_depois_categoria.png" alt="Matrículas privadas por categoria antes e depois da harmonização">
       <figcaption>Matrículas privadas por categoria, 2009–2012, antes e depois da harmonização</figcaption></figure>
   </div>
-  <div class="rodape"><span>reports/log_limpeza.csv</span><span>3</span></div>
-  <div class="notas">Mostrar que cada decisão tem justificativa e linhas afetadas medidas. A harmonização de 2009 evita interpretar uma mudança de cadastro como queda real.</div>
+  <div class="rodape"><span></span><span>5</span></div>
+  <div class="notas"><span class="tempo">1:00 · total 2:55</span>Cada decisão tem problema, justificativa e linhas afetadas medidas. Outliers de matrícula (grandes EAD de Pedagogia e Serviço Social) são reais: mantidos e marcados pela regra IQR em log1p. Esse log é exatamente o que a Parte 2 reimplementa em Spark.</div>
 </section>
 
-<!-- 4 -->
+<!-- 6 · P1 e P3 -->
 <section class="slide">
-  <div class="rotulo">Parte 1 · achados</div>
-  <h2>O crescimento de 72% nas matrículas veio do EAD privado</h2>
+  <div class="rotulo"><span class="parte">Parte 1</span>P1 e P3 · crescimento e rede privada</div>
+  <h2>As matrículas cresceram 72%, e o EAD privado respondeu por todo o aumento</h2>
   <div class="grade g-texto-img">
     <div>
-      <ul>
-        <li>Matrículas: 5,95 mi (2009) → 10,23 mi (2024).</li>
-        <li>EAD passou o presencial em ingressantes em 2020 e chegou a 67%.</li>
-        <li>Desigualdade entre UFs caiu (coef. de variação 0,33 → 0,21), mas o Nordeste segue atrás.</li>
-        <li>FIES: 17,7% dos ingressantes em 2014, 0,6% em 2024.</li>
-        <li>ENADE: presencial supera EAD nas duas redes.</li>
+      <ul style="font-size:.9em">
+        <li>Matrículas: 5,95 → 10,23 mi; o presencial perdeu 78 mil.</li>
+        <li>EAD: 16% → 67% dos ingressantes; passou o presencial em 2020.</li>
+        <li>Privada presencial: 63% → 31% das matrículas; privada EAD: 11% → 49%.</li>
+        <li>FIES: 17,7% dos ingressantes (2014) → 0,6% (2024).</li>
       </ul>
     </div>
     <figure class="fig"><img src="../reports/figuras/v1_ingressantes_modalidade.png" alt="Ingressantes por modalidade 2009-2024">
       <figcaption>Ingressantes de graduação por modalidade, 2009–2024</figcaption></figure>
   </div>
-  <div class="rodape"><span>Fonte: INEP – Censo da Educação Superior; elaboração própria</span><span>4</span></div>
-  <div class="notas">Resumo das cinco perguntas em um minuto. O resto da apresentação é a Parte 2.</div>
+  <div class="rodape"><span></span><span>6</span></div>
+  <div class="notas"><span class="tempo">1:00 · total 3:55</span>O EAD explica 102% do aumento porque o presencial encolheu. A rede privada foi de 74% para 80% das matrículas, mas a composição interna mudou muito mais que isso.</div>
 </section>
 
-<!-- 5 -->
+<!-- 7 · P2 -->
 <section class="slide">
-  <div class="rotulo">Parte 2 · arquitetura</div>
+  <div class="rotulo"><span class="parte">Parte 1</span>P2 · acesso por UF</div>
+  <h2>A desigualdade entre UFs caiu, mas o Norte e o Nordeste seguem atrás</h2>
+  <div class="grade" style="grid-template-columns: 0.7fr 1.5fr; align-items: center;">
+    <div class="numeros">
+      <div class="num"><b>0,33 → 0,21</b><span>coeficiente de variação da taxa entre UFs</span></div>
+      <div class="num l"><b>4,6 → 2,5</b><span>razão entre maior (DF) e menor (MA) taxa</span></div>
+      <div class="num v"><b>3.828 × 5.625</b><span>matrículas por 100 mil hab., Nordeste × Sul (2024)</span></div>
+    </div>
+    <figure class="fig"><img src="../reports/figuras/v3_mapa_taxa_uf.png" alt="Mapas de matrículas por 100 mil habitantes por UF em 2009 e 2024">
+      <figcaption>Matrículas de graduação por 100 mil habitantes, 2009 e 2024 (integração com população e malha do IBGE)</figcaption></figure>
+  </div>
+  <div class="rodape"><span></span><span>7</span></div>
+  <div class="notas"><span class="tempo">0:45 · total 4:40</span>Brasil: 4.810 matrículas por 100 mil hab. em 2024. Ressalva: no EAD a UF é a do polo, não a da residência do aluno. Este mesmo mapa aparece no painel da Parte 2, vindo dos bancos em nuvem.</div>
+</section>
+
+<!-- 8 · P4 e P5 -->
+<section class="slide">
+  <div class="rotulo"><span class="parte">Parte 1</span>P4 e P5 · perfil e ENADE</div>
+  <h2>O ingressante ficou mais velho e diverso; no ENADE, presencial supera EAD nas duas redes</h2>
+  <div class="grade g-texto-img">
+    <div>
+      <p style="font-size:.85em"><b>Perfil (2009 → 2024)</b></p>
+      <ul style="font-size:.85em">
+        <li>25 anos ou mais: 44,0% → 56,9% (70% no EAD, 31% no presencial).</li>
+        <li>Mulheres: 55,7% → 59,8%.</li>
+        <li>Pretos, pardos e indígenas: 33,4% → 44,9%.</li>
+      </ul>
+      <p style="font-size:.85em"><b>ENADE (mediana da nota do curso)</b></p>
+      <ul style="font-size:.85em">
+        <li>Pública presencial 46,8 · privada presencial 41,9 · privada EAD 39,4 · pública EAD 37,7.</li>
+        <li>No presencial, a pública vence nas 10 áreas (+2,2 a +11,1 pontos).</li>
+      </ul>
+    </div>
+    <figure class="fig"><img src="../reports/figuras/v7_enade_distribuicao.png" alt="Distribuição da nota do ENADE por rede e modalidade">
+      <figcaption>Nota geral média dos cursos no ENADE 2017–2023, cursos com ≥ 10 notas válidas</figcaption></figure>
+  </div>
+  <div class="rodape"><span></span><span>8</span></div>
+  <div class="notas"><span class="tempo">0:50 · total 5:30</span>Cor/raça com cautela: a não declaração caiu de 73% para 20%. Idade média do curso tem correlação −0,28 com a nota, mas é associação entre cursos, não entre alunos (LGPD). Fechar a Parte 1: os números estão no relatório; agora a mesma base em Big Data.</div>
+</section>
+
+<!-- 9 · divisória Parte 2 -->
+<section class="slide divisoria d2 p2">
+  <div class="rotulo">Parte 2</div>
+  <h1>A mesma base em ambiente de Big Data</h1>
+  <p>Quando vale a pena processar de forma distribuída, e qual banco serve melhor ao consumo analítico?</p>
+  <div class="rodape"><span></span><span>9</span></div>
+  <div class="notas"><span class="tempo">0:10 · total 5:40</span>Ler a pergunta central em voz alta: é ela que as conclusões respondem.</div>
+</section>
+
+<!-- 10 · arquitetura -->
+<section class="slide p2">
+  <div class="rotulo"><span class="parte">Parte 2</span>Arquitetura</div>
   <h2>Arquitetura medalhão em um cluster Hadoop e Spark com Docker Compose</h2>
   <div class="fluxo">
     <div class="etapa bronze"><b>Bronze</b>Arquivos originais no HDFS, por ano, com manifesto de ingestão</div><div class="seta">→</div>
@@ -155,7 +267,7 @@
     <div class="etapa serv"><b>Serviço</b>Supabase (relacional) e MongoDB Atlas (documentos)</div><div class="seta">→</div>
     <div class="etapa app"><b>Painel</b>Streamlit com seletor de fonte</div>
   </div>
-  <table style="font-size:.68em">
+  <table>
     <tr><th>Componente</th><th>Configuração</th></tr>
     <tr><td>HDFS</td><td>1 NameNode + 2 DataNodes, replicação 2, blocos de 128 MB</td></tr>
     <tr><td>YARN</td><td>2 NodeManagers com 3,5 GB e 2 vCPUs cada</td></tr>
@@ -163,182 +275,184 @@
     <tr><td>Versões</td><td>Hadoop 3.4.1 · Spark 3.5.6 · Java 11 · Python 3.12</td></tr>
     <tr><td>Máquina</td><td>i7-14700HX (28 threads), 14 GB de RAM, Linux</td></tr>
   </table>
-  <div class="rodape"><span>docker-compose.yml · docker/hadoop/*.xml</span><span>5</span></div>
-  <div class="notas">O cluster roda inteiro num notebook. Os limites de memória do YARN foram escolhidos para caber em 14 GB, o que também limita o ganho do processamento distribuído nos testes.</div>
+  <div class="rodape"><span></span><span>10</span></div>
+  <div class="notas"><span class="tempo">0:50 · total 6:30</span>Para passar de 50 mi linhas, a tabela de cursos foi levada ao formato longo: uma linha por oferta × ano × indicador. Isso leva de 6,3 mi para 75,3 mi linhas e já é a granularidade da tabela fato. O cluster roda inteiro num notebook, com limites de memória para caber em 14 GB, o que limita o ganho do processamento distribuído.</div>
 </section>
 
-<!-- 6 -->
-<section class="slide">
-  <div class="rotulo">Etapa 1 · Bronze</div>
-  <h2>Bronze no HDFS: 3,09 GB, 122 blocos, replicação 2, fsck HEALTHY</h2>
-  <div class="grade g2">
-    <figure class="fig"><img src="../reports/capturas/03_hdfs_bronze_censo_cursos_por_ano.jpg" alt="HDFS: /datalake/bronze/censo_cursos por ano">
-      <figcaption>/datalake/bronze/censo_cursos organizada em ano=AAAA (interface do NameNode)</figcaption></figure>
-    <figure class="fig"><img src="../reports/capturas/04_yarn_nodemanagers.jpg" alt="YARN com dois NodeManagers">
-      <figcaption>YARN: 2 NodeManagers ativos, 7 GB e 4 vCores no total</figcaption></figure>
-  </div>
-  <div class="rodape"><span>hdfs/ingestao.py · reports/manifesto_bronze.csv · reports/hdfs_resumo.csv</span><span>6</span></div>
-  <div class="notas">Os arquivos vão byte a byte, sem alteração, e o manifesto guarda a data de ingestão e a origem de cada um. O fsck confirmou replicação média 2,0.</div>
-</section>
-
-<!-- 7 -->
-<section class="slide">
-  <div class="rotulo">Etapa 2 · Silver</div>
+<!-- 11 · Bronze e Silver -->
+<section class="slide p2">
+  <div class="rotulo"><span class="parte">Parte 2</span>Bronze e Silver</div>
   <h2>A Silver em PySpark reproduz a Parte 1: 1.376 de 1.376 verificações batem</h2>
   <div class="grade g-texto-img">
     <div class="numeros">
-      <div class="num"><b>75,3 mi linhas</b><span>censo_indicadores (72,9 mi) + enade_desempenho (2,4 mi)</span></div>
+      <div class="num"><b>3,09 GB · 122 blocos</b><span>Bronze no HDFS, replicação 2, fsck HEALTHY</span></div>
+      <div class="num"><b>75,3 mi linhas</b><span>Silver: censo_indicadores (72,9 mi) + enade_desempenho (2,4 mi)</span></div>
       <div class="num v"><b>35/35</b><span>decisões do log com as mesmas linhas afetadas da Parte 1</span></div>
-      <div class="num l"><b>2,8× mais lento</b><span>ler a Bronze com inferSchema (25,6 s) do que com StructType explícito (9,3 s)</span></div>
     </div>
     <figure class="fig"><img src="../reports/capturas/06_spark_silver_job60_dag.jpg" alt="DAG de um job da Silver no Spark History Server">
-      <figcaption>Spark History Server: um Scan csv por arquivo anual da Bronze → Filter → Project, unidos antes do shuffle; 113 das 177 tarefas do job vieram de estágios reaproveitados</figcaption></figure>
+      <figcaption>Spark History Server: um Scan csv por arquivo anual da Bronze → Filter → Project, unidos antes do shuffle</figcaption></figure>
   </div>
-  <div class="rodape"><span>spark/silver.py · spark/validar.py · reports/validacao_silver.csv</span><span>7</span></div>
-  <div class="notas">Transformações em Spark SQL e na DataFrame API, função de janela e broadcast join com a população do IBGE. A partição por ano tem 16 valores e aparece no filtro de quase todas as consultas.</div>
+  <div class="rodape"><span></span><span>11</span></div>
+  <div class="notas"><span class="tempo">0:50 · total 7:20</span>Bronze: arquivos originais byte a byte, com manifesto de data e origem. Silver: Spark SQL e DataFrame API, função de janela e broadcast join com a população do IBGE; partição por ano (16 valores, presente no filtro de quase todas as consultas). O spark/silver.py importa as regras do src/limpeza.py, então a Parte 1 e a Parte 2 compartilham a mesma lógica.</div>
 </section>
 
-<!-- 8 -->
-<section class="slide">
-  <div class="rotulo">Etapa 3 · Gold</div>
+<!-- 12 · Gold -->
+<section class="slide p2">
+  <div class="rotulo"><span class="parte">Parte 2</span>Gold = data warehouse</div>
   <h2>Esquema estrela com 5 dimensões, 2 fatos e 7 agregados no catálogo dw</h2>
   <div class="grade g-texto-img">
     <div>
       <ul>
-        <li><b>fato_indicadores</b>: uma linha por oferta de curso × ano × indicador (72,9 mi).</li>
+        <li><b>fato_indicadores</b>: oferta de curso × ano × indicador (72,9 mi).</li>
         <li><b>fato_enade</b>: um inscrito no ENADE (2,4 mi).</li>
-        <li>Dimensões: tempo, local (município/UF/região), curso, IES e indicador, com chaves substitutas.</li>
-        <li>10 consultas analíticas em SQL, reutilizadas no Supabase, no MongoDB e nos testes.</li>
-        <li>Gold × Parte 1: 62/62 verificações; estrela × agregados: 80/80.</li>
+        <li>Dimensões: tempo, local, curso, IES e indicador, com chaves substitutas.</li>
+        <li>10 consultas em SQL padrão, reutilizadas no Supabase, no MongoDB e nos testes.</li>
+        <li>Gold × Parte 1: 62/62; estrela × agregados: 80/80.</li>
       </ul>
     </div>
     <figure class="fig"><img src="../warehouse/modelo_dimensional.png" alt="Diagrama do modelo dimensional">
       <figcaption>Modelo dimensional (warehouse/modelo_dimensional.mmd)</figcaption></figure>
   </div>
-  <div class="rodape"><span>spark/gold.py · warehouse/dicionario_gold.md · warehouse/consultas.sql</span><span>8</span></div>
-  <div class="notas">O DW ficou na Gold, como recomendado: tabelas Parquet registradas no metastore. A tabela fato longa é aditiva por indicador; taxas como matrículas por 100 mil habitantes são não aditivas e ficam nos agregados.</div>
+  <div class="rodape"><span></span><span>12</span></div>
+  <div class="notas"><span class="tempo">0:50 · total 8:10</span>As tabelas são Parquet registradas no metastore. A fato longa é aditiva por indicador; taxas por habitante são não aditivas e ficam nos agregados. As dimensões curso e IES são versionadas, porque os atributos mudam ao longo dos anos.</div>
 </section>
 
-<!-- 9 -->
-<section class="slide">
-  <div class="rotulo">Etapa 4 · camada de serviço</div>
+<!-- 13 · Serviço -->
+<section class="slide p2">
+  <div class="rotulo"><span class="parte">Parte 2</span>Camada de serviço</div>
   <h2>Mesmo recorte nos dois bancos, e os três motores devolvem números idênticos</h2>
   <div class="grade g2">
     <div>
-      <p style="font-size:.85em"><b>Recorte</b>: dimensões e agregados completos e 1,65% dos cursos na fato (amostra determinística por hash do código, todos os anos e UFs): 1,02 mi linhas.</p>
-      <table style="font-size:.68em">
+      <p style="font-size:.85em"><b>Recorte</b>: dimensões e agregados completos e 1,65% dos cursos na fato (hash determinístico do código, todos os anos e UFs): 1,02 mi linhas.</p>
+      <table>
         <tr><th></th><th>Supabase</th><th>MongoDB Atlas</th></tr>
         <tr><td>Modelo</td><td>estrela, PK/FK</td><td>fatos com dimensões embutidas</td></tr>
         <tr><td>Tamanho</td><td class="n">197 MB</td><td class="n">180 MB</td></tr>
-        <tr><td>Carga (mediana)</td><td class="n">21 s</td><td class="n">350 s</td></tr>
-        <tr><td>Acesso do painel</td><td>painel_leitura (SELECT)</td><td>usuário read</td></tr>
+        <tr><td>Carga</td><td class="n">21 s</td><td class="n">350 s</td></tr>
+        <tr><td>Acesso</td><td>painel_leitura (SELECT)</td><td>usuário read</td></tr>
       </table>
     </div>
     <div class="numeros">
       <div class="num v"><b>20/20</b><span>comparações Spark × Supabase × MongoDB com resultado idêntico (Q01–Q10)</span></div>
-      <div class="num"><b>&lt; 400 MB</b><span>em cada serviço, dentro da meta e dos planos gratuitos (500 MB e 512 MB)</span></div>
+      <div class="num"><b>&lt; 400 MB</b><span>em cada serviço, dentro dos planos gratuitos (500 MB e 512 MB)</span></div>
       <div class="num l"><b>{tempo.ano, local.sg_uf}</b><span>índice composto do MongoDB, confirmado no explain()</span></div>
     </div>
   </div>
-  <div class="rodape"><span>supabase/ · mongodb/ · reports/validacao_consultas.csv · reports/servico_tamanhos.csv</span><span>9</span></div>
-  <div class="notas">No MongoDB, cada documento de fatos_cursos é uma oferta de curso × ano, com tempo, local, curso e IES embutidos e os ~30 indicadores num subdocumento: as consultas sempre leem as dimensões junto com a fato, e isso evita $lookup. A população por UF fica referenciada (432 documentos, compartilhados por milhares de ofertas) e entra por $lookup nas taxas por habitante. O recorte por hash mantém todos os anos e UFs, então as séries e o mapa continuam válidos.</div>
+  <div class="rodape"><span></span><span>13</span></div>
+  <div class="notas"><span class="tempo">0:50 · total 9:00</span>No MongoDB, cada documento é uma oferta × ano com as dimensões embutidas e os ~30 indicadores num subdocumento: as consultas sempre leem dimensões junto com a fato, o que evita $lookup. A população fica referenciada (432 documentos). O recorte por hash mantém todos os anos e UFs, então séries e mapa continuam válidos.</div>
 </section>
 
-<!-- 10 -->
-<section class="slide">
-  <div class="rotulo">Etapa 5 · painel</div>
+<!-- 14 · Painel -->
+<section class="slide p2">
+  <div class="rotulo"><span class="parte">Parte 2</span>Painel</div>
   <h2>Painel em Streamlit: Supabase ou MongoDB, filtros aplicados no banco</h2>
   <div class="grade g-texto-img">
     <div>
       <ul>
         <li>Seletor de fonte na barra lateral; os números são iguais nas duas.</li>
         <li>Filtros de período, região/UF, modalidade e rede vão para o WHERE / $match.</li>
-        <li>Abas: visão geral (st.metric), análises com mapa e desempenho.</li>
-        <li>Tempo de cada consulta e fonte usada na tela; cache com ttl.</li>
+        <li>Abas: visão geral, análises com mapa e desempenho.</li>
+        <li>Tempo de cada consulta na tela; cache com ttl de 10 min.</li>
       </ul>
-      <p><b>Demonstração ao vivo</b></p>
+      <p><b>Demonstração ao vivo</b><br><span style="font-size:.75em;color:var(--suave)">censo-educacao-superior.streamlit.app</span></p>
     </div>
     <figure class="fig"><img src="../reports/painel/03_analises_mapa.jpg" alt="Painel Streamlit, aba Análises com mapa">
-      <figcaption>Aba Análises: matrículas por 100 mil habitantes por UF</figcaption></figure>
+      <figcaption>Aba Análises: matrículas por 100 mil habitantes por UF (o mapa da P2, servido pelos bancos)</figcaption></figure>
   </div>
-  <div class="rodape"><span>app/streamlit_app.py</span><span>10</span></div>
-  <div class="notas">Abrir o painel publicado. Trocar Supabase por MongoDB e mostrar que os números não mudam; aplicar o filtro Sudeste e mostrar o tempo da consulta.</div>
+  <div class="rodape"><span></span><span>14</span></div>
+  <div class="notas"><span class="tempo">1:15 · total 10:15</span>Abrir o painel publicado (abrir na véspera: o Supabase gratuito pausa após 7 dias sem uso). Trocar Supabase por MongoDB e mostrar que os números não mudam; filtrar Sudeste e mostrar o tempo da consulta. Se a rede falhar, usar a captura.</div>
 </section>
 
-<!-- 11 -->
-<section class="slide">
-  <div class="rotulo">Testes de desempenho · E1</div>
+<!-- 15 · E1 -->
+<section class="slide p2">
+  <div class="rotulo"><span class="parte">Parte 2</span>Desempenho · E1 e E2</div>
   <h2>Com 73 milhões de linhas, o DuckDB numa máquina responde em 0,43 s e o Spark no cluster em 9,1 s</h2>
   <div class="grade g-texto-img">
-    <table>
-      <tr><th>Base inteira (E1)</th><td class="n">Tempo</td><td class="n">Memória</td></tr>
-      <tr class="destaque"><td>DuckDB</td><td class="n">0,43 s</td><td class="n">260 MB</td></tr>
-      <tr><td>pandas</td><td class="n">2,16 s</td><td class="n">1,9 GB</td></tr>
-      <tr><td>PySpark local</td><td class="n">5,55 s</td><td class="n">2,4 GB</td></tr>
-      <tr><td>PySpark no cluster (4 exec.)</td><td class="n">9,10 s</td><td class="n">0,7 GB*</td></tr>
-    </table>
+    <div>
+      <table>
+        <tr><th>Base inteira (E1)</th><th class="n">Tempo</th><th class="n">Memória</th></tr>
+        <tr class="destaque"><td>DuckDB</td><td class="n">0,43 s</td><td class="n">260 MB</td></tr>
+        <tr><td>pandas</td><td class="n">2,16 s</td><td class="n">1,9 GB</td></tr>
+        <tr><td>PySpark local</td><td class="n">5,55 s</td><td class="n">2,4 GB</td></tr>
+        <tr><td>PySpark cluster (4 exec.)</td><td class="n">9,10 s</td><td class="n">0,7 GB*</td></tr>
+      </table>
+      <p style="font-size:.78em;margin-top:.8em"><b>E2 executores</b>: 1 → 2 → 4 = 12,7 → 9,4 → 8,6 s (speedup 1,48×; ideal 4×).</p>
+    </div>
     <figure class="fig"><img src="../reports/figuras/p2_d1_tempo_tecnologia_volume.png" alt="Tempo por tecnologia e volume de dados">
       <figcaption>Mediana de 5 repetições, escala log; * memória do driver</figcaption></figure>
   </div>
-  <div class="rodape"><span>benchmarks/resultados.csv · 1 execução fria + 5 repetições por configuração</span><span>11</span></div>
-  <div class="notas">O tempo do Spark quase não cresce com o volume: de 10% para 100% da base sobe de 6,5 s para 9,1 s. O custo fixo de agendar tarefas no YARN domina. Para esta base, que cabe na memória de uma máquina, o motor colunar local ganha.</div>
+  <div class="rodape"><span></span><span>15</span></div>
+  <div class="notas"><span class="tempo">0:55 · total 11:10</span>O tempo do Spark quase não cresce com o volume: de 10% para 100% da base sobe de 6,5 s para 9,1 s. O custo fixo de agendar tarefas no YARN domina. Os executores dividem a mesma CPU e disco, por isso o speedup fica longe do ideal.</div>
 </section>
 
-<!-- 12 -->
-<section class="slide">
-  <div class="rotulo">Testes de desempenho · E2 a E8</div>
+<!-- 16 · E3 a E8 -->
+<section class="slide p2">
+  <div class="rotulo"><span class="parte">Parte 2</span>Desempenho · E3 a E8</div>
   <h2>Formato e schema pesam mais que as otimizações do Spark</h2>
-  <div class="grade" style="grid-template-columns: 1.35fr 1fr; align-items: center;">
-    <table style="font-size:.66em">
+  <div class="grade" style="grid-template-columns: 1.3fr 1fr; align-items: center;">
+    <table>
       <tr><th>Experimento</th><th>Comparação</th><th class="n">Mediana</th></tr>
-      <tr><td>E2 executores</td><td>1 → 2 → 4</td><td class="n" style="white-space:nowrap">12,7 → 9,4 → 8,6 s</td></tr>
-      <tr><td>E3 schema</td><td>explícito × inferSchema</td><td class="n" style="white-space:nowrap">9,3 × 25,6 s</td></tr>
-      <tr class="destaque"><td>E4 formato</td><td>CSV × Parquet (disco: 2.162 × 128 MB)</td><td class="n" style="white-space:nowrap">13,6 × 4,6 s</td></tr>
-      <tr><td>E5 partição</td><td>por ano × sem partição</td><td class="n" style="white-space:nowrap">4,11 × 4,30 s</td></tr>
-      <tr><td>E6 join</td><td>broadcast × sort-merge</td><td class="n" style="white-space:nowrap">6,22 × 6,73 s</td></tr>
-      <tr><td>E7 camada</td><td>Gold agregado × Silver × estrela</td><td class="n" style="white-space:nowrap">1,6 × 2,1 × 3,8 s</td></tr>
-      <tr><td>E8 cache</td><td>com × sem cache</td><td class="n" style="white-space:nowrap">7,77 × 8,18 s</td></tr>
+      <tr class="destaque"><td>E4 formato</td><td>CSV × Parquet</td><td class="n">13,6 × 4,6 s</td></tr>
+      <tr class="destaque"><td>E3 schema</td><td>explícito × inferido</td><td class="n">9,3 × 25,6 s</td></tr>
+      <tr><td>E5 partição</td><td>por ano × sem</td><td class="n">4,11 × 4,30 s</td></tr>
+      <tr><td>E6 join</td><td>broadcast × sort-merge</td><td class="n">6,22 × 6,73 s</td></tr>
+      <tr><td>E7 camada</td><td>agregado × Silver × estrela</td><td class="n">1,6 × 2,1 × 3,8 s</td></tr>
+      <tr><td>E8 cache</td><td>com × sem</td><td class="n">7,77 × 8,18 s</td></tr>
     </table>
-    <figure class="fig"><img src="../reports/figuras/p2_d2_speedup_executores.png" alt="Speedup por número de executores">
-      <figcaption>E2: speedup de 1,48× com 4 executores (ideal: 4×)</figcaption></figure>
+    <figure class="fig"><img src="../reports/figuras/p2_d6_otimizacoes_spark.png" alt="Otimizações do Spark medidas no cluster">
+      <figcaption>E3, E5, E6 e E8 no cluster: só a inferência de schema muda a ordem de grandeza</figcaption></figure>
   </div>
-  <div class="rodape"><span>benchmarks/plano.md</span><span>12</span></div>
-  <div class="notas">Parquet é 17 vezes menor e 3 vezes mais rápido que o CSV. A estrela é mais lenta que a Silver larga para a Q01 porque precisa de joins; o agregado pronto é o mais rápido, e é ele que o painel consome.</div>
+  <div class="rodape"><span></span><span>16</span></div>
+  <div class="notas"><span class="tempo">0:50 · total 12:00</span>Parquet é 17× menor e 3× mais rápido que o CSV, confirmando em escala o resultado da Parte 1. A estrela é mais lenta que a Silver larga para a Q01 porque precisa de joins; o agregado pronto é o mais rápido, e é ele que o painel consome.</div>
 </section>
 
-<!-- 13 -->
-<section class="slide">
-  <div class="rotulo">Testes de desempenho · E9 a E12</div>
+<!-- 17 · E9 a E12 -->
+<section class="slide p2">
+  <div class="rotulo"><span class="parte">Parte 2</span>Desempenho · E9 a E12</div>
   <h2>Nas 10 consultas, o Supabase responde em 84 ms, o MongoDB em 202 ms e o Spark em 464 ms</h2>
-  <div class="grade g-texto-img">
+  <div class="grade" style="grid-template-columns: 1.35fr 1fr; align-items: center;">
     <table>
-      <tr><th>Mediana</th><td class="n">Supabase</td><td class="n">MongoDB</td><td class="n">Spark SQL</td></tr>
-      <tr class="destaque"><td>E9 consulta no cliente</td><td class="n">84 ms</td><td class="n">202 ms</td><td class="n">464 ms</td></tr>
-      <tr><td>E10 rede (SELECT 1 / ping)</td><td class="n">26 ms</td><td class="n">24 ms</td><td class="n">–</td></tr>
+      <tr><th>Mediana</th><th class="n">Supabase</th><th class="n">MongoDB</th><th class="n">Spark SQL</th></tr>
+      <tr class="destaque"><td>E9 consulta (cliente)</td><td class="n">84 ms</td><td class="n">202 ms</td><td class="n">464 ms</td></tr>
+      <tr><td>E10 latência de rede</td><td class="n">26 ms</td><td class="n">24 ms</td><td class="n">–</td></tr>
       <tr><td>E11 tempo no servidor</td><td class="n">46 ms</td><td class="n">138 ms</td><td class="n">–</td></tr>
       <tr><td>E12 carga completa</td><td class="n">21 s</td><td class="n">350 s</td><td class="n">–</td></tr>
     </table>
     <figure class="fig"><img src="../reports/figuras/p2_d5_spark_supabase_mongodb.png" alt="Spark SQL x Supabase x MongoDB">
-      <figcaption>Mesmo recorte nos três motores; regiões sa-east-1</figcaption></figure>
+      <figcaption>Mesmo recorte nos três motores; serviços na região sa-east-1</figcaption></figure>
   </div>
-  <div class="rodape"><span>E9–E12 · Supabase e MongoDB Atlas gratuitos, São Paulo</span><span>13</span></div>
-  <div class="notas">A latência de rede é parecida nos dois serviços, então a diferença está no processamento: os agregados com GROUP BY e índices B-tree do PostgreSQL saem mais baratos que os pipelines de agregação. A carga no MongoDB é 17 vezes mais lenta porque monta documentos aninhados e insere em lotes pela rede.</div>
+  <div class="rodape"><span></span><span>17</span></div>
+  <div class="notas"><span class="tempo">0:50 · total 12:50</span>A latência de rede é igual nos dois serviços, então a diferença está no processamento: GROUP BY com índices B-tree do PostgreSQL sai mais barato que os pipelines de agregação. A carga no MongoDB é 17× mais lenta porque monta documentos aninhados e insere em lotes pela rede.</div>
 </section>
 
-<!-- 14 -->
+<!-- 18 · Conclusões -->
 <section class="slide">
   <div class="rotulo">Conclusões</div>
-  <h2>Para esta base, um motor colunar local e o PostgreSQL atendem melhor</h2>
-  <div class="grade g3">
-    <div class="num"><b>Processamento</b><span style="font-size:.85em;color:var(--texto)">73 mi linhas e 128 MB em Parquet cabem numa máquina: DuckDB foi 21× mais rápido que o cluster. O Spark compensa quando os dados não cabem na memória de um nó ou quando o cluster tem mais máquinas reais.</span></div>
-    <div class="num v"><b>Armazenamento</b><span style="font-size:.85em;color:var(--texto)">Parquet com schema explícito: 17× menor que o CSV, 3× mais rápido, e a inferência de schema custa 2,8×.</span></div>
-    <div class="num l"><b>Consumo</b><span style="font-size:.85em;color:var(--texto)">Supabase: consultas 2,4× mais rápidas e carga 17× mais rápida que o MongoDB para um esquema estrela com agregados. O modelo de documentos ajuda quando a leitura é sempre do documento inteiro.</span></div>
+  <h2>O EAD privado redesenhou a graduação; para analisá-la, um motor local e o PostgreSQL bastam</h2>
+  <div class="partes" style="grid-template-columns: 1fr 1.35fr;">
+    <div class="bloco">
+      <h3>Parte 1 · o que os dados dizem</h3>
+      <ul>
+        <li>+72% de matrículas, 100% via EAD privado.</li>
+        <li>Acesso menos desigual entre UFs, Nordeste ainda atrás.</li>
+        <li>FIES quase sumiu; ingressante mais velho e diverso.</li>
+        <li>Presencial &gt; EAD no ENADE, nas duas redes.</li>
+      </ul>
+    </div>
+    <div class="bloco p2b">
+      <h3>Parte 2 · o que a engenharia diz</h3>
+      <ul>
+        <li><b>Processamento</b>: 73 mi linhas e 128 MB em Parquet cabem numa máquina; DuckDB 21× mais rápido que o cluster. Spark compensa quando os dados não cabem em um nó ou há máquinas reais.</li>
+        <li><b>Armazenamento</b>: Parquet com schema explícito: 17× menor, 3× mais rápido.</li>
+        <li><b>Consumo</b>: Supabase 2,4× mais rápido nas consultas e 17× na carga que o MongoDB para estrela + agregados.</li>
+      </ul>
+    </div>
   </div>
-  <div class="rodape"><span>Recomendação</span><span>14</span></div>
-  <div class="notas">Responder à pergunta central em uma frase: para esta base e estas consultas, o processamento distribuído não compensou, e o modelo relacional serviu melhor ao consumo analítico.</div>
+  <div class="rodape"><span></span><span>18</span></div>
+  <div class="notas"><span class="tempo">1:00 · total 13:50</span>Em uma frase: para esta base e estas consultas, o processamento distribuído não compensou, e o modelo relacional serviu melhor ao consumo analítico. O modelo de documentos ajuda quando a leitura é sempre do documento inteiro.</div>
 </section>
 
-<!-- 15 -->
+<!-- 19 · Limitações -->
 <section class="slide">
   <div class="rotulo">Limitações e próximos passos</div>
   <h2>O cluster é uma simulação em uma máquina, e os serviços gratuitos limitam o recorte</h2>
@@ -347,8 +461,8 @@
       <p><b>Limitações</b></p>
       <ul>
         <li>Todos os nós do cluster dividem a mesma CPU, memória e disco.</li>
-        <li>Planos gratuitos: recorte da fato (1,65% dos cursos); serviços compartilhados variam entre execuções.</li>
-        <li>O município do EAD é o do polo, não o do aluno.</li>
+        <li>Planos gratuitos: recorte de 1,65% dos cursos na fato.</li>
+        <li>Censo declaratório; no EAD, o município é o do polo.</li>
         <li>ENADE sem sexo e idade por aluno (LGPD).</li>
       </ul>
     </div>
@@ -361,36 +475,50 @@
       </ul>
     </div>
   </div>
-  <div class="rodape"><span></span><span>15</span></div>
-  <div class="notas">Ser honesto sobre o que os testes podem e não podem dizer: o speedup de 1,48× é de um cluster simulado.</div>
+  <div class="rodape"><span></span><span>19</span></div>
+  <div class="notas"><span class="tempo">0:30 · total 14:20</span>Ser honesto sobre o que os testes podem dizer: o speedup de 1,48× é de um cluster simulado.</div>
 </section>
 
-<!-- 16 -->
+<!-- 20 · Perguntas -->
 <section class="slide capa">
   <div class="rotulo">Obrigado</div>
   <h1>Perguntas?</h1>
   <p>Repositório: github.com/SebenJose/censo-educacao-superior</p>
   <p id="link-painel">Painel: censo-educacao-superior.streamlit.app</p>
-  <div class="rodape"><span>José Carlos Seben de Souza Leite · UTFPR</span><span>16</span></div>
-  <div class="notas">Deixar o painel aberto para perguntas.</div>
+  <div class="rodape"><span></span><span>20</span></div>
+  <div class="notas"><span class="tempo">14:30</span>Deixar o painel aberto para perguntas.</div>
 </section>
 
 </div>
-<div class="ajuda">← → navegar · N notas · F tela cheia</div>
+<div class="relogio" id="relogio">00:00</div>
+<div class="ajuda">← → navegar · N notas e cronômetro · R zera · F tela cheia</div>
 <script>
   const slides = [...document.querySelectorAll('.slide')];
+  slides.forEach((s, k) => {
+    const b = document.createElement('div');
+    b.className = 'progresso';
+    b.style.width = ((k + 1) / slides.length * 100) + '%';
+    s.appendChild(b);
+  });
   let atual = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
   function mostrar(i) {
     atual = Math.max(0, Math.min(slides.length - 1, i));
     slides.forEach((s, k) => s.classList.toggle('ativo', k === atual));
     history.replaceState(null, '', '#' + (atual + 1));
   }
+  let inicio = Date.now();
+  const relogio = document.getElementById('relogio');
+  setInterval(() => {
+    const s = Math.floor((Date.now() - inicio) / 1000);
+    relogio.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }, 500);
   document.addEventListener('keydown', e => {
     if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); mostrar(atual + 1); }
     else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); mostrar(atual - 1); }
     else if (e.key === 'Home') mostrar(0);
     else if (e.key === 'End') mostrar(slides.length - 1);
     else if (e.key.toLowerCase() === 'n') document.body.classList.toggle('mostrar-notas');
+    else if (e.key.toLowerCase() === 'r') inicio = Date.now();
     else if (e.key.toLowerCase() === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
   });
   document.getElementById('deck').addEventListener('click', e => mostrar(atual + (e.clientX > innerWidth / 2 ? 1 : -1)));
