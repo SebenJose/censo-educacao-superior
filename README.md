@@ -99,7 +99,7 @@ Validação: as matrículas e os ingressantes da silver coincidem com os totais 
 **Pergunta central:** para esta base e estas consultas, quando vale a pena usar processamento distribuído, e qual
 modelo de armazenamento (relacional ou de documentos) serve melhor ao consumo analítico?
 
-**Painel publicado:** https://censo-educacao-superior.streamlit.app · **Relatório:** `reports/relatorio_partes_1_2.pdf` · **Slides:** `apresentacao/index.html`
+**Painel:** desativado após a avaliação (para rodar localmente, veja a seção 4) · **Relatório:** `reports/relatorio_partes_1_2.pdf` · **Slides:** `apresentacao/index.html`
 (abra no navegador; setas avançam, N mostra as notas)
 
 ```
